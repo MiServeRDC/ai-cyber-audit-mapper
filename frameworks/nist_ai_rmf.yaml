@@ -1,0 +1,190 @@
+framework: NIST_AI_RMF
+name: NIST AI Risk Management Framework (AI RMF 1.0)
+version: "1.0"
+description: >-
+  Core subcategories from the NIST AI Risk Management Framework (Govern, Map,
+  Measure, Manage) tailored for industrial and aerospace AI internal audit assurance,
+  incorporating FAICP and OWASP ML/LLM risk considerations.
+controls:
+  - id: NIST-GOV-1.1
+    framework: NIST_AI_RMF
+    domain: GOVERN
+    title: Legal, Regulatory & Policy Alignment for AI
+    objective: Identify and align AI design and operations with applicable legal, regulatory, and space security policy requirements.
+    reference_standards:
+      - NIST AI RMF 1.0 GOVERN 1.1
+      - FAICP Governance Alignment
+    required_evidences:
+      - AI regulatory and policy compliance matrix
+    ai_specific: true
+
+  - id: NIST-GOV-1.3
+    framework: NIST_AI_RMF
+    domain: GOVERN
+    title: Risk-Tiered AI Review & Approval Processes
+    objective: Scale governance review rigor, testing intensity, and release approvals proportionally to the AI system's mission risk tier.
+    reference_standards:
+      - NIST AI RMF 1.0 GOVERN 1.3
+    required_evidences:
+      - AI risk tiering criteria and gate approval records
+    ai_specific: true
+
+  - id: NIST-GOV-2.1
+    framework: NIST_AI_RMF
+    domain: GOVERN
+    title: Clear AI Risk Accountability & Escalation
+    objective: Establish transparent lines of responsibility and authority for AI risk decisions and escalation across engineering and audit.
+    reference_standards:
+      - NIST AI RMF 1.0 GOVERN 2.1
+      - IIA Three Lines Model
+    required_evidences:
+      - AI governance charter and escalation matrix
+    ai_specific: true
+
+  - id: NIST-GOV-6.1
+    framework: NIST_AI_RMF
+    domain: GOVERN
+    title: Third-Party AI Supply Chain Risk Policies
+    objective: Maintain dedicated policies and controls addressing risks from third-party models, open-source weights, datasets, and AI vendors.
+    reference_standards:
+      - NIST AI RMF 1.0 GOVERN 6.1
+    required_evidences:
+      - Third-party AI acquisition and vetting policy
+    ai_specific: true
+
+  - id: NIST-MAP-1.1
+    framework: NIST_AI_RMF
+    domain: MAP
+    title: Intended Purpose & Operational Context Mapping
+    objective: Document the AI system's intended mission purpose, operating envelope, assumptions, and prohibited use cases.
+    reference_standards:
+      - NIST AI RMF 1.0 MAP 1.1
+    required_evidences:
+      - System Context Document / Model Card intended use section
+    ai_specific: true
+
+  - id: NIST-MAP-2.3
+    framework: NIST_AI_RMF
+    domain: MAP
+    title: Scientific Integrity, Limitations & Failure Modes
+    objective: Characterize scientific validity, technical constraints, confidence boundaries, and known failure modes of the AI model.
+    reference_standards:
+      - NIST AI RMF 1.0 MAP 2.3
+    required_evidences:
+      - Model limitations and failure-mode analysis
+    ai_specific: true
+
+  - id: NIST-MAP-3.4
+    framework: NIST_AI_RMF
+    domain: MAP
+    title: Operator Proficiency & Human Oversight Context
+    objective: Assess operator competencies and design human-machine interfaces so reviewers can effectively validate or challenge AI outputs.
+    reference_standards:
+      - NIST AI RMF 1.0 MAP 3.4
+      - FAICP Human Oversight
+    required_evidences:
+      - Operator guidance and UI confidence/explainability specs
+    ai_specific: true
+
+  - id: NIST-MAP-5.1
+    framework: NIST_AI_RMF
+    domain: MAP
+    title: Mission, Safety & Stakeholder Impact Characterization
+    objective: Estimate the likelihood and magnitude of adverse mission, operational, or societal impacts arising from erroneous AI outputs.
+    reference_standards:
+      - NIST AI RMF 1.0 MAP 5.1
+    required_evidences:
+      - AI Impact Assessment and stakeholder risk matrix
+    ai_specific: true
+
+  - id: NIST-MEA-1.1
+    framework: NIST_AI_RMF
+    domain: MEASURE
+    title: Quantitative Evaluation Metrics & Test Methodology
+    objective: Select and document appropriate quantitative metrics, benchmark datasets, and evaluation protocols aligned with mission objectives.
+    reference_standards:
+      - NIST AI RMF 1.0 MEASURE 1.1
+    required_evidences:
+      - Evaluation benchmark suite and metric definitions
+    ai_specific: true
+
+  - id: NIST-MEA-2.5
+    framework: NIST_AI_RMF
+    domain: MEASURE
+    title: Reliability, Accuracy & Out-of-Distribution Testing
+    objective: Validate AI accuracy, calibration, and resilience under noisy, degraded, or out-of-distribution sensor/input conditions.
+    reference_standards:
+      - NIST AI RMF 1.0 MEASURE 2.5
+    required_evidences:
+      - Stress-test and out-of-distribution validation results
+    ai_specific: true
+
+  - id: NIST-MEA-2.7
+    framework: NIST_AI_RMF
+    domain: MEASURE
+    title: Adversarial & Data Poisoning Security Evaluation
+    objective: Test AI pipelines and models for susceptibility to evasion attacks, prompt/input injection, data poisoning, and model extraction.
+    reference_standards:
+      - NIST AI RMF 1.0 MEASURE 2.7
+      - OWASP ML/LLM Top 10
+    required_evidences:
+      - Adversarial robustness / AI security test report
+    ai_specific: true
+
+  - id: NIST-MEA-2.11
+    framework: NIST_AI_RMF
+    domain: MEASURE
+    title: Subgroup Error & Bias Evaluation
+    objective: Measure model error disparities across relevant operational slices, geographies, or sensor regimes to prevent systematic bias.
+    reference_standards:
+      - NIST AI RMF 1.0 MEASURE 2.11
+      - FAICP Fairness & Non-Discrimination
+    required_evidences:
+      - Disaggregated performance evaluation across operational slices
+    ai_specific: true
+
+  - id: NIST-MAN-1.3
+    framework: NIST_AI_RMF
+    domain: MANAGE
+    title: Prioritized AI Risk Treatment & Residual Acceptance
+    objective: Prioritize AI risks based on impact and likelihood, implement controls, and formally approve residual risk before deployment.
+    reference_standards:
+      - NIST AI RMF 1.0 MANAGE 1.3
+      - ISO 31000:2018
+    required_evidences:
+      - AI Risk Treatment Plan and executive residual risk sign-off
+    ai_specific: true
+
+  - id: NIST-MAN-2.2
+    framework: NIST_AI_RMF
+    domain: MANAGE
+    title: Fail-Safe Deactivation & Fallback Mechanisms
+    objective: Maintain tested mechanisms to safely throttle, bypass, or deactivate AI components when anomalies or safety breaches occur.
+    reference_standards:
+      - NIST AI RMF 1.0 MANAGE 2.2
+    required_evidences:
+      - Fallback / kill-switch runbook and automated override configuration
+    ai_specific: true
+
+  - id: NIST-MAN-3.1
+    framework: NIST_AI_RMF
+    domain: MANAGE
+    title: Third-Party AI Component Vulnerability Monitoring
+    objective: Continuously track vulnerabilities, license changes, and advisories affecting external AI models, libraries, and datasets.
+    reference_standards:
+      - NIST AI RMF 1.0 MANAGE 3.1
+      - NIST SSDF RV.1
+    required_evidences:
+      - AI-BOM dependency scan output and advisory monitoring log
+    ai_specific: true
+
+  - id: NIST-MAN-4.1
+    framework: NIST_AI_RMF
+    domain: MANAGE
+    title: Post-Deployment Drift & Incident Monitoring
+    objective: Continuously monitor deployed AI behavior, telemetry drift, and operator feedback to trigger retraining or incident response.
+    reference_standards:
+      - NIST AI RMF 1.0 MANAGE 4.1
+    required_evidences:
+      - Production drift telemetry config and incident escalation workflow
+    ai_specific: true

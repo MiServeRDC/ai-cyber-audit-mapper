@@ -1,0 +1,194 @@
+framework: ISO_42001
+name: ISO/IEC 42001:2023 AI Management System (AIMS)
+version: "2023"
+description: >-
+  Selected core clauses and Annex A controls from ISO/IEC 42001:2023 for establishing,
+  implementing, auditing, and continually improving an Artificial Intelligence Management
+  System (AIMS), harmonized with FAICP AI assurance principles.
+controls:
+  - id: AIMS-GOV-01
+    framework: ISO_42001
+    domain: Context & Leadership
+    title: AI Policy & Governance Objectives
+    objective: Establish a dedicated AI policy aligned with organizational purpose, ethical principles, and trustworthy AI objectives.
+    reference_standards:
+      - ISO/IEC 42001:2023 Clause 5.2, Annex A.2.2
+      - FAICP Governance Principles
+    required_evidences:
+      - Approved AI Policy document
+      - Alignment statement with organizational risk appetite
+    ai_specific: true
+
+  - id: AIMS-GOV-02
+    framework: ISO_42001
+    domain: Context & Leadership
+    title: AI Roles, Responsibilities & Governance Authority
+    objective: Assign explicit accountability for AI safety, data stewardship, model approval, and independent AI compliance oversight.
+    reference_standards:
+      - ISO/IEC 42001:2023 Clause 5.3, Annex A.3.2
+    required_evidences:
+      - AI governance RACI and model release authority matrix
+    ai_specific: true
+
+  - id: AIMS-GOV-03
+    framework: ISO_42001
+    domain: Context & Leadership
+    title: AI Competence & Responsible Engineering Training
+    objective: Ensure personnel developing, operating, or auditing AI systems possess competence in AI risks, failure modes, and safe operation.
+    reference_standards:
+      - ISO/IEC 42001:2023 Clause 7.2, Annex A.3.3
+    required_evidences:
+      - AI safety & security training curriculum
+      - Training completion records for ML/ops teams
+    ai_specific: true
+
+  - id: AIMS-RSK-01
+    framework: ISO_42001
+    domain: AI Risk & Impact Assessment
+    title: AI-Specific Risk Assessment Process
+    objective: Identify and evaluate AI-specific risks including adversarial manipulation, model drift, hallucination, and autonomous failure modes.
+    reference_standards:
+      - ISO/IEC 42001:2023 Clause 6.1.2, Annex A.5.1
+      - ISO 31000:2018
+    required_evidences:
+      - AI Risk Assessment report covering ML threat vectors
+    ai_specific: true
+
+  - id: AIMS-RSK-02
+    framework: ISO_42001
+    domain: AI Risk & Impact Assessment
+    title: AI System Impact Assessment
+    objective: Assess potential consequences of AI system deployment on mission safety, stakeholders, individuals, and operational environments prior to release.
+    reference_standards:
+      - ISO/IEC 42001:2023 Clause 6.1.4, Annex A.5.2, A.5.3
+      - FAICP Impact Accountability
+    required_evidences:
+      - Completed AI System Impact Assessment (AIIA)
+      - Mitigation sign-off prior to production
+    ai_specific: true
+
+  - id: AIMS-LIF-01
+    framework: ISO_42001
+    domain: AI Governance & Lifecycle
+    title: AI System Lifecycle & Design Assurance
+    objective: Define structured controls across problem formulation, architecture design, training, deployment, and retirement of AI models.
+    reference_standards:
+      - ISO/IEC 42001:2023 Annex A.6.1, A.6.2.2
+    required_evidences:
+      - AI Lifecycle SOP and stage-gate checklist
+    ai_specific: true
+
+  - id: AIMS-LIF-02
+    framework: ISO_42001
+    domain: AI Governance & Lifecycle
+    title: AI Verification, Validation & Robustness Testing
+    objective: Establish formal acceptance thresholds and test AI models against out-of-distribution inputs, edge cases, and adversarial perturbations.
+    reference_standards:
+      - ISO/IEC 42001:2023 Annex A.6.2.4
+      - OWASP ML Security Top 10
+    required_evidences:
+      - Model validation & adversarial testing report
+    ai_specific: true
+
+  - id: AIMS-DAT-01
+    framework: ISO_42001
+    domain: Data & Third-Party Assurance
+    title: Training & Evaluation Data Provenance & Quality
+    objective: Verify and document the origin, authorization, representativeness, and quality criteria of datasets used for training and validation.
+    reference_standards:
+      - ISO/IEC 42001:2023 Annex A.7.2, A.7.3
+    required_evidences:
+      - Dataset lineage record and data quality report
+    ai_specific: true
+
+  - id: AIMS-DAT-02
+    framework: ISO_42001
+    domain: Data & Third-Party Assurance
+    title: Data Preparation, Labeling & Poisoning Prevention
+    objective: Control data preprocessing, annotation workflows, and integrity protections against data poisoning or unauthorized dataset tampering.
+    reference_standards:
+      - ISO/IEC 42001:2023 Annex A.7.4, A.7.5
+    required_evidences:
+      - Labeling QA procedures and dataset checksums
+    ai_specific: true
+
+  - id: AIMS-SUP-01
+    framework: ISO_42001
+    domain: Data & Third-Party Assurance
+    title: Third-Party AI Models, APIs & Supplier Assurance
+    objective: Evaluate and monitor risks of pre-trained foundation models, external AI APIs, and third-party dataset/AI component suppliers.
+    reference_standards:
+      - ISO/IEC 42001:2023 Annex A.10.2, A.10.3
+    required_evidences:
+      - Third-party AI supplier risk review
+      - External model provenance verification
+    ai_specific: true
+
+  - id: AIMS-SUP-02
+    framework: ISO_42001
+    domain: Data & Third-Party Assurance
+    title: AI Bill of Materials (AI-BOM) & Model Traceability
+    objective: Maintain complete cryptographic traceability of model weights, hyperparameters, training code, frameworks, and dataset versions.
+    reference_standards:
+      - ISO/IEC 42001:2023 Annex A.6.2.5, A.10.1
+      - NIST SSDF AI Profile
+    required_evidences:
+      - Machine-readable AI-BOM with SHA-256 hashes
+    ai_specific: true
+
+  - id: AIMS-HUM-01
+    framework: ISO_42001
+    domain: Transparency & Human Oversight
+    title: Human Oversight & Override Mechanisms
+    objective: Ensure qualified human operators can review, interpret, pause, or override AI outputs in mission-relevant decision loops.
+    reference_standards:
+      - ISO/IEC 42001:2023 Annex A.9.3, A.8.2
+      - FAICP Human Agency & Oversight
+    required_evidences:
+      - Human-in-the-loop operational procedure
+      - Configuration verifying human approval gate
+    ai_specific: true
+
+  - id: AIMS-TRN-01
+    framework: ISO_42001
+    domain: Transparency & Human Oversight
+    title: AI System Documentation & Model Cards
+    objective: Provide clear technical documentation and Model Cards detailing intended use, evaluation metrics, known limitations, and operational boundaries.
+    reference_standards:
+      - ISO/IEC 42001:2023 Annex A.8.2, A.8.3
+    required_evidences:
+      - Up-to-date Model Card for deployed AI models
+    ai_specific: true
+
+  - id: AIMS-MON-01
+    framework: ISO_42001
+    domain: Monitoring & Continual Improvement
+    title: AI Inference Logging & Decision Traceability
+    objective: Record tamper-evident AI inference events, model versions, input/output metadata, and operator overrides for forensic auditability.
+    reference_standards:
+      - ISO/IEC 42001:2023 Annex A.6.2.8
+    required_evidences:
+      - Inference audit logging schema and retention configuration
+    ai_specific: true
+
+  - id: AIMS-MON-02
+    framework: ISO_42001
+    domain: Monitoring & Continual Improvement
+    title: Continuous Model Performance & Drift Monitoring
+    objective: Monitor production AI outputs for data drift, concept drift, and accuracy degradation against baseline thresholds.
+    reference_standards:
+      - ISO/IEC 42001:2023 Clause 9.1, Annex A.6.2.6
+    required_evidences:
+      - Drift monitoring configuration and alert thresholds
+    ai_specific: true
+
+  - id: AIMS-MON-03
+    framework: ISO_42001
+    domain: Monitoring & Continual Improvement
+    title: AI Incident Reporting & Corrective Action
+    objective: Establish procedures to detect, report, contain, and remediate AI-specific failures, safety regressions, or unintended behaviors.
+    reference_standards:
+      - ISO/IEC 42001:2023 Clause 10.1, Annex A.8.4
+    required_evidences:
+      - AI incident playbook and corrective action log
+    ai_specific: true

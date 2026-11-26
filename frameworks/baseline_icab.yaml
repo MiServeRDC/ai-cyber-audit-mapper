@@ -1,0 +1,287 @@
+framework: ICAB
+name: Industrial Cyber Audit Baseline (ICAB)
+version: "1.0"
+description: >-
+  Standards-aligned baseline representing industrial cybersecurity internal audit
+  controls for space and critical infrastructure suppliers, grounded in ISO/IEC 27001:2022,
+  NIST CSF 2.0, NIST SSDF, CSA CCM, OWASP, Secure Control Framework (SCF), ISO 31000,
+  and ISACA/IIA auditing guidelines.
+controls:
+  - id: ICAB-GOV-01
+    framework: ICAB
+    domain: Governance
+    title: Information Security Policy & Governance
+    objective: Maintain a management-approved information security policy reviewed annually and communicated across all supplier personnel.
+    reference_standards:
+      - ISO/IEC 27001:2022 A.5.1
+      - NIST CSF 2.0 GV.PO-01
+      - SCF GOV-01
+    required_evidences:
+      - Approved Information Security Policy document
+      - Annual management review minutes
+    ai_specific: false
+
+  - id: ICAB-GOV-02
+    framework: ICAB
+    domain: Governance
+    title: Security Roles, Responsibilities & Segregation of Duties
+    objective: Define clear accountability for information security and enforce segregation of duties across development, operations, and audit functions.
+    reference_standards:
+      - ISO/IEC 27001:2022 A.5.2, A.5.3
+      - NIST CSF 2.0 GV.RR-02
+      - ISACA IT Audit Guidelines
+    required_evidences:
+      - RACI matrix for security and operations
+      - Organizational chart showing independent assurance reporting
+    ai_specific: false
+
+  - id: ICAB-GOV-03
+    framework: ICAB
+    domain: Governance
+    title: Regulatory & Contractual Compliance Tracking
+    objective: Identify, document, and monitor applicable legal, regulatory, and space-sector contractual security obligations.
+    reference_standards:
+      - ISO/IEC 27001:2022 A.5.31
+      - NIST CSF 2.0 GV.OC-03
+      - SCF CPL-01
+    required_evidences:
+      - Compliance obligations register
+      - Periodic compliance review record
+    ai_specific: false
+
+  - id: ICAB-RSK-01
+    framework: ICAB
+    domain: Risk Management
+    title: Systematic Cyber Risk Assessment
+    objective: Conduct structured cyber risk assessments aligned with ISO 31000 at program initiation and upon major architectural changes.
+    reference_standards:
+      - ISO 31000:2018
+      - ISO/IEC 27001:2022 Clause 6.1.2
+      - NIST CSF 2.0 ID.RA
+    required_evidences:
+      - Formal Risk Assessment Methodology
+      - Current Program Risk Register
+    ai_specific: false
+
+  - id: ICAB-RSK-02
+    framework: ICAB
+    domain: Risk Management
+    title: Risk Treatment & Residual Risk Sign-Off
+    objective: Define risk treatment plans with assigned owners and require formal executive sign-off for accepted residual risks.
+    reference_standards:
+      - ISO 31000:2018 Clause 6.5
+      - ISO/IEC 27001:2022 Clause 6.1.3
+      - IIA Global Internal Audit Standards
+    required_evidences:
+      - Risk Treatment Plan (RTP)
+      - Signed residual risk acceptance records
+    ai_specific: false
+
+  - id: ICAB-IAM-01
+    framework: ICAB
+    domain: Access & Identity
+    title: Least Privilege & Role-Based Access Control
+    objective: Restrict access to mission systems, code repositories, and datasets strictly according to least-privilege and need-to-know principles.
+    reference_standards:
+      - ISO/IEC 27001:2022 A.5.15, A.8.2
+      - NIST CSF 2.0 PR.AA-05
+      - CSA CCM IAM-02
+    required_evidences:
+      - IAM role definitions and access policy
+      - Quarterly user access recertification logs
+    ai_specific: false
+
+  - id: ICAB-IAM-02
+    framework: ICAB
+    domain: Access & Identity
+    title: Multi-Factor Authentication & Privileged Access Control
+    objective: Enforce phishing-resistant MFA and session auditing for all privileged, administrative, and remote access paths.
+    reference_standards:
+      - ISO/IEC 27001:2022 A.8.5
+      - NIST CSF 2.0 PR.AA-03
+      - CMMC AC.L2-3.1.12
+    required_evidences:
+      - Identity provider MFA enforcement policy
+      - Privileged access session logs
+    ai_specific: false
+
+  - id: ICAB-DAT-01
+    framework: ICAB
+    domain: Data Protection
+    title: Data Classification & Asset Inventory
+    objective: Maintain an up-to-date inventory of information assets and classify datasets according to confidentiality, integrity, and mission criticality.
+    reference_standards:
+      - ISO/IEC 27001:2022 A.5.9, A.5.12
+      - NIST CSF 2.0 ID.AM-02
+      - CSA CCM DSP-01
+    required_evidences:
+      - Data classification standard
+      - Maintained asset and dataset register
+    ai_specific: false
+
+  - id: ICAB-DAT-02
+    framework: ICAB
+    domain: Data Protection
+    title: Cryptographic Protection at Rest & in Transit
+    objective: Enforce strong, vetted cryptography (AES-256 / TLS 1.2+) for sensitive mission data at rest and in transit with managed key lifecycles.
+    reference_standards:
+      - ISO/IEC 27001:2022 A.8.24
+      - NIST CSF 2.0 PR.DS-01, PR.DS-02
+      - CSA CCM CEK-03
+    required_evidences:
+      - Key management and cryptography policy
+      - Infrastructure configuration verifying encryption at rest and TLS
+    ai_specific: false
+
+  - id: ICAB-DAT-03
+    framework: ICAB
+    domain: Data Protection
+    title: Data Integrity, Backup & Recovery Testing
+    objective: Protect critical data against unauthorized modification and verify backup integrity through periodic restoration drills.
+    reference_standards:
+      - ISO/IEC 27001:2022 A.8.13
+      - NIST CSF 2.0 PR.DS-11
+      - SCF BCD-11
+    required_evidences:
+      - Backup configuration and immutability settings
+      - Recent restoration test report
+    ai_specific: false
+
+  - id: ICAB-ENG-01
+    framework: ICAB
+    domain: Secure Engineering
+    title: Secure Software Development Lifecycle & Threat Modeling
+    objective: Embed security requirements, threat modeling, and peer code review across all software engineering phases.
+    reference_standards:
+      - NIST SSDF (SP 800-218) PW.1, PW.4
+      - ISO/IEC 27001:2022 A.8.25
+      - OWASP SAMM
+    required_evidences:
+      - Secure SDLC procedure
+      - Threat model documentation and PR review records
+    ai_specific: false
+
+  - id: ICAB-ENG-02
+    framework: ICAB
+    domain: Secure Engineering
+    title: Software Bill of Materials & Artifact Integrity
+    objective: Generate and maintain verifiable Software Bills of Materials (SBOMs) with cryptographic integrity checks for build artifacts.
+    reference_standards:
+      - NIST SSDF PS.1, PS.3
+      - OWASP SCVS
+      - SCF MON-06
+    required_evidences:
+      - Machine-readable SBOM artifact
+      - Build artifact SHA-256 / signature verification records
+    ai_specific: false
+
+  - id: ICAB-ENG-03
+    framework: ICAB
+    domain: Secure Engineering
+    title: Vulnerability Management & Security Testing
+    objective: Perform automated SAST/SCA scanning and remediate critical and high vulnerabilities within defined SLA windows.
+    reference_standards:
+      - OWASP ASVS
+      - NIST SSDF PW.7, RV.1
+      - ISO/IEC 27001:2022 A.8.8
+    required_evidences:
+      - CI/CD security scan reports
+      - Vulnerability remediation tracking log
+    ai_specific: false
+
+  - id: ICAB-ENG-04
+    framework: ICAB
+    domain: Secure Engineering
+    title: Environment Segregation & Change Control
+    objective: Isolate development, testing, and production environments and enforce formal change approval before production promotion.
+    reference_standards:
+      - ISO/IEC 27001:2022 A.8.31, A.8.32
+      - CSA CCM CCC-01
+      - ISACA Change Management Audit Program
+    required_evidences:
+      - Network and environment segregation diagram
+      - Change approval tickets
+    ai_specific: false
+
+  - id: ICAB-SUP-01
+    framework: ICAB
+    domain: Supply Chain Assurance
+    title: Third-Party Supplier Security Assessment
+    objective: Evaluate the cybersecurity posture of sub-tier suppliers and external software/service providers prior to onboarding and annually thereafter.
+    reference_standards:
+      - ISO/IEC 27001:2022 A.5.19, A.5.21
+      - NIST CSF 2.0 GV.SC-06
+      - SCF TPM-02
+    required_evidences:
+      - Supplier security due-diligence questionnaire
+      - Third-party risk assessment records
+    ai_specific: false
+
+  - id: ICAB-SUP-02
+    framework: ICAB
+    domain: Supply Chain Assurance
+    title: Cloud & Infrastructure Shared Responsibility Controls
+    objective: Document and verify security responsibilities across cloud providers, managed services, and supplier-operated workloads.
+    reference_standards:
+      - CSA CCM IVS-01, STA-01
+      - ISO/IEC 27001:2022 A.5.23
+    required_evidences:
+      - Cloud Shared Responsibility Matrix
+      - Cloud posture configuration export
+    ai_specific: false
+
+  - id: ICAB-SUP-03
+    framework: ICAB
+    domain: Supply Chain Assurance
+    title: Contractual Security Clauses & Right-to-Audit
+    objective: Include enforceable security requirements, incident notification SLAs, and right-to-audit clauses in supplier contracts.
+    reference_standards:
+      - ISO/IEC 27001:2022 A.5.20
+      - NIST CSF 2.0 GV.SC-05
+      - IIA Third-Party Audit Guidance
+    required_evidences:
+      - Standard supplier security addendum
+      - Executed contract audit clause verification
+    ai_specific: false
+
+  - id: ICAB-MON-01
+    framework: ICAB
+    domain: Logging & Incident Response
+    title: Centralized Audit Logging & Log Retention
+    objective: Capture tamper-evident security and administrative audit logs centrally with defined retention periods (>= 180 days).
+    reference_standards:
+      - ISO/IEC 27001:2022 A.8.15
+      - NIST CSF 2.0 DE.CM-01
+      - CSA CCM LOG-01
+    required_evidences:
+      - Logging configuration verifying retention >= 180 days
+      - SIEM ingestion confirmation
+    ai_specific: false
+
+  - id: ICAB-MON-02
+    framework: ICAB
+    domain: Logging & Incident Response
+    title: Continuous Security Monitoring & Alerting
+    objective: Continuously monitor infrastructure and application telemetry to detect anomalous access, resource abuse, or integrity violations.
+    reference_standards:
+      - ISO/IEC 27001:2022 A.8.16
+      - NIST CSF 2.0 DE.AE-02
+      - SCF MON-01
+    required_evidences:
+      - Alerting ruleset and escalation matrix
+      - Sample alert triage tickets
+    ai_specific: false
+
+  - id: ICAB-MON-03
+    framework: ICAB
+    domain: Logging & Incident Response
+    title: Security Incident Response & Forensic Readiness
+    objective: Maintain and periodically test a cyber incident response plan covering containment, root-cause analysis, and authority reporting.
+    reference_standards:
+      - ISO/IEC 27001:2022 A.5.24, A.5.26
+      - NIST CSF 2.0 RS.MA-01
+      - ISACA Incident Management Audit
+    required_evidences:
+      - Incident Response Plan (IRP)
+      - Tabletop exercise after-action report
+    ai_specific: false
