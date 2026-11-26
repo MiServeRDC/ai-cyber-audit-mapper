@@ -1,0 +1,305 @@
+version: "1.0"
+description: >-
+  Crosswalk mapping integrating ISO/IEC 42001:2023 and NIST AI RMF 1.0 requirements
+  into the Industrial Cyber Audit Baseline (ICAB), plus cross-harmonization links between
+  ISO/IEC 42001 and NIST AI RMF. Net-new AI gaps highlight controls absent from
+  traditional IT/cybersecurity audit baselines.
+mappings:
+  # --- ICAB -> ISO/IEC 42001:2023 ---
+  - mapping_id: CW-ICAB-AIMS-01
+    source_control_id: ICAB-GOV-01
+    target_control_id: AIMS-GOV-01
+    relation: extends
+    coverage_weight: 0.65
+    rationale: General information security policy establishes governance structure, but omits AI-specific ethical, safety, and trustworthiness mandates.
+    integration_guidance: Add an AI Governance Addendum to ICAB-GOV-01 covering acceptable AI use, risk appetite, and FAICP principles.
+
+  - mapping_id: CW-ICAB-AIMS-02
+    source_control_id: ICAB-GOV-02
+    target_control_id: AIMS-GOV-02
+    relation: extends
+    coverage_weight: 0.70
+    rationale: Existing RACI and segregation of duties map cleanly, yet do not designate AI model release authority or AI safety accountability.
+    integration_guidance: Extend the supplier RACI matrix under ICAB-GOV-02 to name an AI Model Owner and Independent AI Assurance Reviewer.
+
+  - mapping_id: CW-ICAB-AIMS-03
+    source_control_id: null
+    target_control_id: AIMS-GOV-03
+    relation: net_new_ai_gap
+    coverage_weight: 0.0
+    rationale: Traditional cyber awareness training does not cover ML failure modes, dataset bias, or human-automation bias.
+    integration_guidance: Introduce a mandatory AI engineering and operator safety competence check into supplier onboarding audits.
+
+  - mapping_id: CW-ICAB-AIMS-04
+    source_control_id: ICAB-RSK-01
+    target_control_id: AIMS-RSK-01
+    relation: extends
+    coverage_weight: 0.60
+    rationale: ISO 31000 cyber risk assessments address infrastructure threats, but lack AI-specific vectors such as data poisoning, drift, and evasion.
+    integration_guidance: Append an AI Threat & Failure-Mode Risk Catalog to the ICAB-RSK-01 risk assessment template.
+
+  - mapping_id: CW-ICAB-AIMS-05
+    source_control_id: null
+    target_control_id: AIMS-RSK-02
+    relation: net_new_ai_gap
+    coverage_weight: 0.0
+    rationale: Traditional security audits evaluate system CIA (confidentiality, integrity, availability) rather than downstream mission and societal AI impacts.
+    integration_guidance: Require an AI System Impact Assessment (AIIA) before production release of mission-relevant AI components.
+
+  - mapping_id: CW-ICAB-AIMS-06
+    source_control_id: ICAB-ENG-01
+    target_control_id: AIMS-LIF-01
+    relation: extends
+    coverage_weight: 0.65
+    rationale: Secure SDLC controls cover software design and peer review, but miss data curation, training reproducibility, and model retirement gates.
+    integration_guidance: Augment ICAB-ENG-01 SDLC stage gates with ML lifecycle checkpoints (data freeze, training validation, retirement).
+
+  - mapping_id: CW-ICAB-AIMS-07
+    source_control_id: ICAB-ENG-03
+    target_control_id: AIMS-LIF-02
+    relation: supports
+    coverage_weight: 0.45
+    rationale: SAST/SCA scanning tests code vulnerabilities, whereas AI verification requires out-of-distribution stress testing and adversarial evaluation.
+    integration_guidance: Pair CI/CD security scans with standardized ML robustness and adversarial test suites prior to deployment.
+
+  - mapping_id: CW-ICAB-AIMS-08
+    source_control_id: ICAB-DAT-01
+    target_control_id: AIMS-DAT-01
+    relation: supports
+    coverage_weight: 0.50
+    rationale: Data classification tracks confidentiality, but does not verify statistical representativeness, labeling quality, or training dataset authorization.
+    integration_guidance: Expand dataset registers in ICAB-DAT-01 to capture provenance, licensing, and representativeness metrics.
+
+  - mapping_id: CW-ICAB-AIMS-09
+    source_control_id: ICAB-DAT-03
+    target_control_id: AIMS-DAT-02
+    relation: supports
+    coverage_weight: 0.50
+    rationale: Backup and integrity controls protect stored files, yet do not prevent subtle label corruption or upstream training data poisoning.
+    integration_guidance: Add cryptographic dataset checksums and annotation QA sampling checks to ICAB-DAT-03 audit workpapers.
+
+  - mapping_id: CW-ICAB-AIMS-10
+    source_control_id: ICAB-SUP-01
+    target_control_id: AIMS-SUP-01
+    relation: extends
+    coverage_weight: 0.65
+    rationale: Supplier due diligence covers traditional IT vendors, but needs evaluation criteria for pre-trained weights, external AI APIs, and dataset brokers.
+    integration_guidance: Include an AI Supplier & Foundation Model Questionnaire inside ICAB-SUP-01 vendor onboarding.
+
+  - mapping_id: CW-ICAB-AIMS-11
+    source_control_id: ICAB-ENG-02
+    target_control_id: AIMS-SUP-02
+    relation: extends
+    coverage_weight: 0.60
+    rationale: Software BOMs track code packages, whereas AI systems additionally require traceability of model weights, hyperparameters, and training datasets.
+    integration_guidance: Upgrade SBOM requirements under ICAB-ENG-02 to an AI-BOM covering model artifacts, datasets, and SHA-256 digests.
+
+  - mapping_id: CW-ICAB-AIMS-12
+    source_control_id: null
+    target_control_id: AIMS-HUM-01
+    relation: net_new_ai_gap
+    coverage_weight: 0.0
+    rationale: Traditional cybersecurity baselines have no equivalent requirement for human-in-the-loop oversight or operator override of automated decisions.
+    integration_guidance: Mandate documented human-oversight thresholds and verified override gates for autonomous or decision-support AI.
+
+  - mapping_id: CW-ICAB-AIMS-13
+    source_control_id: null
+    target_control_id: AIMS-TRN-01
+    relation: net_new_ai_gap
+    coverage_weight: 0.0
+    rationale: Standard software documentation omits model intended use, confidence boundaries, evaluation slices, and known ML failure modes.
+    integration_guidance: Require a structured Model Card deliverable as mandatory audit evidence for every deployed AI module.
+
+  - mapping_id: CW-ICAB-AIMS-14
+    source_control_id: ICAB-MON-01
+    target_control_id: AIMS-MON-01
+    relation: extends
+    coverage_weight: 0.70
+    rationale: Centralized security logging provides retention and tamper-evidence, but needs extension to capture model version, confidence, and human overrides.
+    integration_guidance: Extend ICAB-MON-01 logging schemas to include AI inference correlation IDs, model version, and override events.
+
+  - mapping_id: CW-ICAB-AIMS-15
+    source_control_id: ICAB-MON-02
+    target_control_id: AIMS-MON-02
+    relation: supports
+    coverage_weight: 0.40
+    rationale: Infrastructure anomaly monitoring detects system faults or intrusions, not silent statistical data drift or accuracy degradation.
+    integration_guidance: Add automated data/concept drift telemetry and accuracy degradation alerts alongside SIEM monitoring.
+
+  - mapping_id: CW-ICAB-AIMS-16
+    source_control_id: ICAB-MON-03
+    target_control_id: AIMS-MON-03
+    relation: extends
+    coverage_weight: 0.75
+    rationale: Incident response playbooks cover cyber breaches, but lack runbooks for AI safety regressions, model poisoning, and unsafe output containment.
+    integration_guidance: Add an AI Incident Annex to ICAB-MON-03 defining triggers for model rollback, isolation, and space program notification.
+
+  # --- ICAB -> NIST AI RMF 1.0 ---
+  - mapping_id: CW-ICAB-NIST-01
+    source_control_id: ICAB-GOV-03
+    target_control_id: NIST-GOV-1.1
+    relation: extends
+    coverage_weight: 0.70
+    rationale: Regulatory compliance registers track cyber laws and contracts, needing updates for AI regulations and space AI governance policies.
+    integration_guidance: Add AI regulatory obligations and FAICP alignment columns to the ICAB-GOV-03 compliance register.
+
+  - mapping_id: CW-ICAB-NIST-02
+    source_control_id: ICAB-ENG-04
+    target_control_id: NIST-GOV-1.3
+    relation: supports
+    coverage_weight: 0.45
+    rationale: Change control gates enforce approval before production release, yet do not differentiate governance rigor by AI mission risk tier.
+    integration_guidance: Tie release approval boards in ICAB-ENG-04 to a 3-tier AI criticality classification.
+
+  - mapping_id: CW-ICAB-NIST-03
+    source_control_id: ICAB-GOV-02
+    target_control_id: NIST-GOV-2.1
+    relation: equivalent
+    coverage_weight: 0.85
+    rationale: Established Three Lines accountability and escalation structures directly fulfill NIST GOVERN 2.1 when AI owners are explicitly named.
+    integration_guidance: Reference AI Risk Owners inside existing ICAB-GOV-02 governance charters.
+
+  - mapping_id: CW-ICAB-NIST-04
+    source_control_id: ICAB-SUP-03
+    target_control_id: NIST-GOV-6.1
+    relation: extends
+    coverage_weight: 0.65
+    rationale: Supplier contracts and right-to-audit clauses provide legal leverage, needing specific clauses for training data rights and model provenance.
+    integration_guidance: Update standard supplier security addenda with AI transparency, AI-BOM delivery, and model audit rights.
+
+  - mapping_id: CW-ICAB-NIST-05
+    source_control_id: null
+    target_control_id: NIST-MAP-1.1
+    relation: net_new_ai_gap
+    coverage_weight: 0.0
+    rationale: Cyber controls do not require documenting ML operational envelopes, environmental assumptions, or out-of-scope prohibitions.
+    integration_guidance: Require a formal AI Operational Context & Intended Use specification during design audit.
+
+  - mapping_id: CW-ICAB-NIST-06
+    source_control_id: null
+    target_control_id: NIST-MAP-2.3
+    relation: net_new_ai_gap
+    coverage_weight: 0.0
+    rationale: Traditional software audits do not assess scientific validity, statistical uncertainty, or ML failure-mode bounds.
+    integration_guidance: Mandate documented failure-mode and confidence boundary analysis in Model Cards.
+
+  - mapping_id: CW-ICAB-NIST-07
+    source_control_id: null
+    target_control_id: NIST-MAP-3.4
+    relation: net_new_ai_gap
+    coverage_weight: 0.0
+    rationale: Operator UI ergonomics and cognitive readiness to challenge probabilistic AI outputs fall outside traditional IAM/cyber checks.
+    integration_guidance: Audit operator workflows and explainability cues supporting human-in-the-loop review.
+
+  - mapping_id: CW-ICAB-NIST-08
+    source_control_id: ICAB-RSK-01
+    target_control_id: NIST-MAP-5.1
+    relation: supports
+    coverage_weight: 0.45
+    rationale: ISO 31000 cyber impact scales measure CIA loss, requiring adaptation to capture mission safety and societal AI harm.
+    integration_guidance: Add mission-impact and human-safety dimensions to the ICAB-RSK-01 impact scoring rubric.
+
+  - mapping_id: CW-ICAB-NIST-09
+    source_control_id: null
+    target_control_id: NIST-MEA-1.1
+    relation: net_new_ai_gap
+    coverage_weight: 0.0
+    rationale: Functional software test coverage does not specify statistical evaluation metrics, benchmark representativeness, or false-negative thresholds.
+    integration_guidance: Require documented evaluation metric rationale tied to mission tolerance thresholds.
+
+  - mapping_id: CW-ICAB-NIST-10
+    source_control_id: null
+    target_control_id: NIST-MEA-2.5
+    relation: net_new_ai_gap
+    coverage_weight: 0.0
+    rationale: Standard QA does not test probabilistic models against degraded sensor inputs or out-of-distribution shifts.
+    integration_guidance: Add out-of-distribution and noise-injection validation evidence to pre-deployment audit criteria.
+
+  - mapping_id: CW-ICAB-NIST-11
+    source_control_id: ICAB-ENG-03
+    target_control_id: NIST-MEA-2.7
+    relation: supports
+    coverage_weight: 0.40
+    rationale: Traditional vulnerability scanning misses ML evasion, prompt/input injection, and poisoning attacks.
+    integration_guidance: Complement OWASP ASVS checks with adversarial ML robustness testing per OWASP ML Top 10.
+
+  - mapping_id: CW-ICAB-NIST-12
+    source_control_id: null
+    target_control_id: NIST-MEA-2.11
+    relation: net_new_ai_gap
+    coverage_weight: 0.0
+    rationale: Cyber baselines lack disaggregated subgroup or operational-regime error testing to uncover hidden model bias.
+    integration_guidance: Require slice-based error disparity metrics across operational regimes (e.g., sensor modes, geographies).
+
+  - mapping_id: CW-ICAB-NIST-13
+    source_control_id: ICAB-RSK-02
+    target_control_id: NIST-MAN-1.3
+    relation: equivalent
+    coverage_weight: 0.85
+    rationale: Formal risk treatment tracking and executive residual risk sign-off align directly once AI risks are in the register.
+    integration_guidance: Reuse ICAB-RSK-02 governance sign-off workflow for AI residual risks.
+
+  - mapping_id: CW-ICAB-NIST-14
+    source_control_id: ICAB-DAT-03
+    target_control_id: NIST-MAN-2.2
+    relation: supports
+    coverage_weight: 0.35
+    rationale: Backup and recovery procedures enable system restoration, but do not provide real-time AI fallback or safe deactivation switches.
+    integration_guidance: Require tested model bypass/deactivation controls and deterministic fallback paths.
+
+  - mapping_id: CW-ICAB-NIST-15
+    source_control_id: ICAB-ENG-02
+    target_control_id: NIST-MAN-3.1
+    relation: extends
+    coverage_weight: 0.65
+    rationale: SBOM vulnerability monitoring naturally extends to AI-BOM tracking for external model weights, ML frameworks, and datasets.
+    integration_guidance: Integrate AI-BOM artifacts into continuous vulnerability and advisory monitoring.
+
+  - mapping_id: CW-ICAB-NIST-16
+    source_control_id: ICAB-MON-02
+    target_control_id: NIST-MAN-4.1
+    relation: supports
+    coverage_weight: 0.45
+    rationale: Security telemetry captures availability and intrusion anomalies, needing ML drift and operator-feedback pipelines.
+    integration_guidance: Feed model drift alerts and operator override rates into centralized monitoring dashboards.
+
+  # --- Harmonization: ISO/IEC 42001 <-> NIST AI RMF ---
+  - mapping_id: CW-AIMS-NIST-01
+    source_control_id: AIMS-RSK-02
+    target_control_id: NIST-MAP-5.1
+    relation: equivalent
+    coverage_weight: 0.90
+    rationale: ISO/IEC 42001 AI System Impact Assessment directly satisfies NIST MAP 5.1 mission and stakeholder impact characterization.
+    integration_guidance: Use a single unified Impact Assessment workpaper to evidence both AIMS-RSK-02 and NIST-MAP-5.1.
+
+  - mapping_id: CW-AIMS-NIST-02
+    source_control_id: AIMS-TRN-01
+    target_control_id: NIST-MAP-1.1
+    relation: equivalent
+    coverage_weight: 0.90
+    rationale: Standardized Model Cards document intended use, context, and operational assumptions required by NIST MAP 1.1.
+    integration_guidance: Include an Intended Operational Context section inside the standard Model Card template.
+
+  - mapping_id: CW-AIMS-NIST-03
+    source_control_id: AIMS-HUM-01
+    target_control_id: NIST-MAN-2.2
+    relation: extends
+    coverage_weight: 0.80
+    rationale: Human oversight and override mechanisms closely support fail-safe deactivation when paired with documented fallback triggers.
+    integration_guidance: Link human override procedures directly to automated model deactivation runbooks.
+
+  - mapping_id: CW-AIMS-NIST-04
+    source_control_id: AIMS-LIF-02
+    target_control_id: NIST-MEA-2.5
+    relation: equivalent
+    coverage_weight: 0.85
+    rationale: ISO 42001 verification and validation protocols map directly to NIST MEASURE 2.5 reliability and out-of-distribution testing.
+    integration_guidance: Consolidate validation evidence into one ML Verification & Robustness test report.
+
+  - mapping_id: CW-AIMS-NIST-05
+    source_control_id: AIMS-MON-02
+    target_control_id: NIST-MAN-4.1
+    relation: equivalent
+    coverage_weight: 0.90
+    rationale: Continuous performance and drift monitoring under ISO 42001 Clause 9.1 directly fulfills NIST MANAGE 4.1 post-deployment tracking.
+    integration_guidance: Collect drift telemetry once to satisfy both ISO 42001 and NIST AI RMF audit evidence requests.
