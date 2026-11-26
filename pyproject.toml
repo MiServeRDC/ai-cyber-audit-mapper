@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audit-mapper"
+version = "0.1.0"
+description = "AI & Cyber Internal Audit Framework Mapper and Gap Analyzer (ISO/IEC 42001, NIST AI RMF, ISO/IEC 27001, ISO 31000)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+    { name = "MiServeRDC" }
+]
+keywords = ["cybersecurity", "internal-audit", "ai-governance", "iso-42001", "nist-ai-rmf", "iso-31000", "grc"]
+dependencies = [
+    "pydantic>=2.7,<3.0",
+    "pyyaml>=6.0,<7.0",
+    "typer>=0.12,<1.0",
+    "rich>=13.7,<14.0",
+    "jinja2>=3.1,<4.0",
+    "streamlit>=1.36,<2.0",
+    "plotly>=5.22,<6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9.0",
+    "ruff>=0.5,<1.0",
+]
+
+[project.scripts]
+audit-mapper = "audit_mapper.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "ui"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
