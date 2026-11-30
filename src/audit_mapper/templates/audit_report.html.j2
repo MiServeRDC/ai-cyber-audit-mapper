@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber &amp; AI Internal Audit Report — {{ report.metadata.audit_id }}</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f4c81;
+      --crit: #b91c1c;
+      --high: #c2410c;
+      --med: #b45309;
+      --low: #15803d;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      margin: 0;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2.25rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    h1 { color: var(--accent); margin-top: 0; border-bottom: 2px solid var(--border); padding-bottom: 0.75rem; }
+    h2 { color: var(--accent); margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    h3 { margin-bottom: 0.35rem; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      background: #f1f5f9;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .kpi {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      background: #ffffff;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.35rem; font-weight: 700; margin-top: 0.2rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 0.55rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .badge-critical, .badge-fail, .badge-unsatisfactory { background: var(--crit); }
+    .badge-high, .badge-missing, .badge-needs-improvement { background: var(--high); }
+    .badge-medium, .badge-warn { background: var(--med); }
+    .badge-low, .badge-pass, .badge-satisfactory { background: var(--low); }
+    .finding-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 0.9rem;
+      background: #fcfdff;
+    }
+    code { background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.85em; }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .container { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Cyber &amp; AI Internal Audit Report</h1>
+
+    <div class="meta-grid">
+      <div><strong>Audit ID:</strong> {{ report.metadata.audit_id }}</div>
+      <div><strong>Audit Date:</strong> {{ report.metadata.audit_date }}</div>
+      <div><strong>Auditor:</strong> {{ report.metadata.auditor }}</div>
+      <div><strong>Supplier:</strong> {{ report.metadata.supplier_name }}</div>
+      <div><strong>System:</strong> {{ report.metadata.system_name }}</div>
+      <div><strong>Scope:</strong> {{ report.metadata.scope }}</div>
+    </div>
+
+    <h2>1. Executive Summary</h2>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Assurance Rating</div>
+        <div class="kpi-val">
+          <span class="badge badge-{{ report.overall_rating.value | lower | replace(' ', '-') }}">
+            {{ report.overall_rating.value }}
+          </span>
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Compliance Rate</div>
+        <div class="kpi-val">{{ report.overall_compliance_rate }}%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Average Maturity</div>
+        <div class="kpi-val">{{ report.overall_maturity }} / 5.0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Findings (C / H / M / L)</div>
+        <div class="kpi-val">
+          {{ severity_counts.critical }} / {{ severity_counts.high }} / {{ severity_counts.medium }} / {{ severity_counts.low }}
+        </div>
+      </div>
+    </div>
+
+    <h2>2. Framework Integration &amp; Crosswalk Coverage</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Target AI Framework</th>
+          <th>Total Controls</th>
+          <th>Mapped from ICAB</th>
+          <th>Equivalent</th>
+          <th>Extends</th>
+          <th>Supports</th>
+          <th>Net-New AI Gaps</th>
+          <th>Weighted Coverage</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cw in report.crosswalk_summaries %}
+        <tr>
+          <td><strong>{{ cw.target_framework.value }}</strong></td>
+          <td>{{ cw.total_target_controls }}</td>
+          <td>{{ cw.mapped_controls }}</td>
+          <td>{{ cw.equivalent_count }}</td>
+          <td>{{ cw.extends_count }}</td>
+          <td>{{ cw.supports_count }}</td>
+          <td>{{ cw.net_new_ai_gap_count }}</td>
+          <td><strong>{{ cw.coverage_percentage }}%</strong></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h2>3. Domain Maturity &amp; Compliance Scorecard</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Framework</th>
+          <th>Domain</th>
+          <th>Applicable</th>
+          <th>Implemented</th>
+          <th>Partial</th>
+          <th>Not Impl.</th>
+          <th>Compliance %</th>
+          <th>Avg Maturity</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ds in report.domain_scores %}
+        <tr>
+          <td>{{ ds.framework.value }}</td>
+          <td>{{ ds.domain }}</td>
+          <td>{{ ds.applicable_controls }}</td>
+          <td>{{ ds.implemented_count }}</td>
+          <td>{{ ds.partial_count }}</td>
+          <td>{{ ds.not_implemented_count }}</td>
+          <td>{{ ds.compliance_rate }}%</td>
+          <td>{{ ds.average_maturity }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h2>4. Technical Evidence Verification (Audit Trail)</h2>
+    {% if report.evidence_checks %}
+    <table>
+      <thead>
+        <tr>
+          <th>Check ID</th>
+          <th>Check Name</th>
+          <th>Controls</th>
+          <th>Status</th>
+          <th>SHA-256 Digest</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ev in report.evidence_checks %}
+        <tr>
+          <td><code>{{ ev.check_id }}</code></td>
+          <td>{{ ev.name }}</td>
+          <td>{{ ev.control_ids | join(", ") }}</td>
+          <td><span class="badge badge-{{ ev.status.value }}">{{ ev.status.value }}</span></td>
+          <td><code>{{ ev.sha256[:12] ~ "..." if ev.sha256 else "N/A" }}</code></td>
+          <td>{{ ev.details }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p><em>No automated technical artifact directory was supplied for this engagement.</em></p>
+    {% endif %}
+
+    <h2>5. Audit Findings &amp; Non-Conformities</h2>
+    {% if report.findings %}
+      {% for fnd in report.findings %}
+      <div class="finding-card">
+        <h3>
+          {{ fnd.finding_id }} — {{ fnd.title }}
+          <span class="badge badge-{{ fnd.severity.value }}">{{ fnd.severity.value }}</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>{{ fnd.source }}</code> |
+          <strong>Controls:</strong> {{ fnd.control_ids | join(", ") }} |
+          <strong>Owner:</strong> {{ fnd.owner_role }} |
+          <strong>Target SLA:</strong> {{ fnd.target_days }} days
+        </p>
+        <p><strong>Observation:</strong> {{ fnd.description }}</p>
+        <p><strong>Recommendation:</strong> {{ fnd.recommendation }}</p>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p><em>No audit findings or non-conformities were identified.</em></p>
+    {% endif %}
+
+    <h2>6. ISO 31000 Risk Register</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Risk ID</th>
+          <th>Risk Scenario</th>
+          <th>Domain</th>
+          <th>Inherent (L&times;I)</th>
+          <th>Control Eff.</th>
+          <th>Residual Score</th>
+          <th>Risk Level</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in report.risk_register %}
+        <tr>
+          <td><code>{{ r.risk_id }}</code></td>
+          <td>{{ r.title }}</td>
+          <td>{{ r.domain }}</td>
+          <td>{{ r.inherent_score }} ({{ r.inherent_likelihood }}&times;{{ r.inherent_impact }})</td>
+          <td>{{ (r.control_effectiveness * 100) | round(1) }}%</td>
+          <td><strong>{{ r.residual_score }}</strong></td>
+          <td><span class="badge badge-{{ r.risk_level.value }}">{{ r.risk_level.value }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h2>7. Prioritized Remediation Roadmap</h2>
+    <h3>Immediate (0–30 Days)</h3>
+    <ul>
+      {% for fnd in roadmap.days_30 %}
+      <li><strong>{{ fnd.finding_id }}</strong> ({{ fnd.severity.value | upper }}) — {{ fnd.title }} <em>[{{ fnd.owner_role }}]</em></li>
+      {% else %}
+      <li><em>No items scheduled in the 0–30 day window.</em></li>
+      {% endfor %}
+    </ul>
+
+    <h3>Short-Term (31–60 Days)</h3>
+    <ul>
+      {% for fnd in roadmap.days_60 %}
+      <li><strong>{{ fnd.finding_id }}</strong> ({{ fnd.severity.value | upper }}) — {{ fnd.title }} <em>[{{ fnd.owner_role }}]</em></li>
+      {% else %}
+      <li><em>No items scheduled in the 31–60 day window.</em></li>
+      {% endfor %}
+    </ul>
+
+    <h3>Medium-Term (61–90 Days)</h3>
+    <ul>
+      {% for fnd in roadmap.days_90 %}
+      <li><strong>{{ fnd.finding_id }}</strong> ({{ fnd.severity.value | upper }}) — {{ fnd.title }} <em>[{{ fnd.owner_role }}]</em></li>
+      {% else %}
+      <li><em>No items scheduled in the 61–90 day window.</em></li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>

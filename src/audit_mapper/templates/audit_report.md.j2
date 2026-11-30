@@ -1,0 +1,119 @@
+# Cyber & AI Internal Audit Report
+
+**Audit ID:** {{ report.metadata.audit_id }}  
+**Date:** {{ report.metadata.audit_date }}  
+**Auditor:** {{ report.metadata.auditor }}  
+**Supplier:** {{ report.metadata.supplier_name }}  
+**Target System:** {{ report.metadata.system_name }}  
+**Scope:** {{ report.metadata.scope }}  
+
+---
+
+## 1. Executive Summary
+
+| Metric | Value |
+| :--- | :--- |
+| **Overall Assurance Rating** | **{{ report.overall_rating.value }}** |
+| **Overall Compliance Rate** | {{ report.overall_compliance_rate }}% |
+| **Average Control Maturity (0–5)** | {{ report.overall_maturity }} / 5.0 |
+| **Total Control Gaps Identified** | {{ report.gaps | length }} |
+| **Critical Findings** | {{ severity_counts.critical }} |
+| **High Findings** | {{ severity_counts.high }} |
+| **Medium Findings** | {{ severity_counts.medium }} |
+| **Low Findings** | {{ severity_counts.low }} |
+
+This internal audit evaluated **{{ report.metadata.supplier_name }}** (*{{ report.metadata.system_name }}*) against an integrated baseline combining the **Industrial Cyber Audit Baseline (ICAB)** with **ISO/IEC 42001:2023 (AIMS)** and **NIST AI RMF 1.0**, utilizing **ISO 31000** quantitative risk scoring and **ISACA/IIA** evidence verification principles.
+
+---
+
+## 2. Framework Integration & Crosswalk Coverage
+
+The table below summarizes how traditional industrial cyber audit controls (`ICAB`) cover emerging AI governance and assurance requirements, highlighting **Net-New AI Gaps** that require dedicated audit criteria.
+
+| Target AI Framework | Total Controls | Mapped from ICAB | Equivalent | Extends | Supports | Net-New AI Gaps | Weighted Coverage |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+{% for cw in report.crosswalk_summaries -%}
+| {{ cw.target_framework.value }} | {{ cw.total_target_controls }} | {{ cw.mapped_controls }} | {{ cw.equivalent_count }} | {{ cw.extends_count }} | {{ cw.supports_count }} | {{ cw.net_new_ai_gap_count }} | {{ cw.coverage_percentage }}% |
+{% endfor %}
+
+---
+
+## 3. Domain Maturity & Compliance Scorecard
+
+| Framework | Domain | Applicable | Implemented | Partial | Not Impl. | Compliance % | Avg Maturity |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+{% for ds in report.domain_scores -%}
+| {{ ds.framework.value }} | {{ ds.domain }} | {{ ds.applicable_controls }} | {{ ds.implemented_count }} | {{ ds.partial_count }} | {{ ds.not_implemented_count }} | {{ ds.compliance_rate }}% | {{ ds.average_maturity }} |
+{% endfor %}
+
+---
+
+## 4. Technical Evidence Verification (Audit Trail)
+
+{% if report.evidence_checks -%}
+| Check ID | Verification Check | Linked Controls | Status | SHA-256 Digest | Details |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+{% for ev in report.evidence_checks -%}
+| {{ ev.check_id }} | {{ ev.name }} | {{ ev.control_ids | join(", ") }} | **{{ ev.status.value | upper }}** | `{{ ev.sha256[:12] ~ "..." if ev.sha256 else "N/A" }}` | {{ ev.details }} |
+{% endfor %}
+{% else -%}
+*No automated technical artifact directory was supplied for this engagement (questionnaire-only mode).*
+{% endif %}
+
+---
+
+## 5. Audit Findings & Non-Conformities
+
+{% if report.findings -%}
+{% for fnd in report.findings -%}
+### {{ fnd.finding_id }} — {{ fnd.title }}
+* **Severity:** `{{ fnd.severity.value | upper }}` | **Source:** `{{ fnd.source }}` | **Controls:** {{ fnd.control_ids | join(", ") }}
+* **Owner:** {{ fnd.owner_role }} | **Target Remediation:** {{ fnd.target_days }} days
+* **Observation:** {{ fnd.description }}
+* **Recommendation:** {{ fnd.recommendation }}
+
+{% endfor %}
+{% else -%}
+*No audit findings or non-conformities were identified.*
+{% endif %}
+
+---
+
+## 6. ISO 31000 Risk Register (Inherent vs. Residual Risk)
+
+| Risk ID | Risk Scenario | Domain | Inherent (L×I) | Control Eff. | Residual Score | Risk Level |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+{% for r in report.risk_register -%}
+| {{ r.risk_id }} | {{ r.title }} | {{ r.domain }} | {{ r.inherent_score }} ({{ r.inherent_likelihood }}×{{ r.inherent_impact }}) | {{ (r.control_effectiveness * 100) | round(1) }}% | **{{ r.residual_score }}** | `{{ r.risk_level.value | upper }}` |
+{% endfor %}
+
+---
+
+## 7. Prioritized Remediation Roadmap
+
+### Immediate (0–30 Days)
+{% if roadmap.days_30 -%}
+{% for fnd in roadmap.days_30 -%}
+* **{{ fnd.finding_id }}** (`{{ fnd.severity.value | upper }}`) — {{ fnd.title }} *(Owner: {{ fnd.owner_role }})*
+{% endfor %}
+{% else -%}
+* No items scheduled in the 0–30 day window.
+{% endif %}
+
+### Short-Term (31–60 Days)
+{% if roadmap.days_60 -%}
+{% for fnd in roadmap.days_60 -%}
+* **{{ fnd.finding_id }}** (`{{ fnd.severity.value | upper }}`) — {{ fnd.title }} *(Owner: {{ fnd.owner_role }})*
+{% endfor %}
+{% else -%}
+* No items scheduled in the 31–60 day window.
+{% endif %}
+
+### Medium-Term (61–90 Days)
+{% if roadmap.days_90 -%}
+{% for fnd in roadmap.days_90 -%}
+* **{{ fnd.finding_id }}** (`{{ fnd.severity.value | upper }}`) — {{ fnd.title }} *(Owner: {{ fnd.owner_role }})*
+{% endfor %}
+{% else -%}
+* No items scheduled in the 61–90 day window.
+{% endif %}
