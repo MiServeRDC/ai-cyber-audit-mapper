@@ -1,0 +1,369 @@
+metadata:
+  audit_id: ESA-SC-AUD-2026-042
+  audit_date: "2026-11-30"
+  auditor: Cyber Internal Audit Section (Simulated Engagement)
+  supplier_name: Helios Earth Observation Analytics (HEOA)
+  system_name: Sentinel-2 Wildfire Anomaly Detection Pipeline (v2.3.1)
+  scope: >-
+    Pre-acceptance supply chain cyber and AI internal audit covering ground-segment
+    inference infrastructure, model governance, data provenance, and operational assurance.
+responses:
+  # --- ICAB Baseline Controls ---
+  - control_id: ICAB-GOV-01
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Information security policy reviewed and signed by CTO in Q1 2026.
+    evidence_refs:
+      - HEOA-IS-POL-2026.pdf
+
+  - control_id: ICAB-GOV-02
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Security RACI separates ML engineering from production release approval.
+    evidence_refs:
+      - HEOA-RACI-v3.xlsx
+
+  - control_id: ICAB-GOV-03
+    status: implemented
+    maturity_level: 3
+    supplier_statement: Legal and space contractual obligations tracked in compliance register.
+    evidence_refs:
+      - HEOA-CPL-REG.xlsx
+
+  - control_id: ICAB-RSK-01
+    status: implemented
+    maturity_level: 4
+    supplier_statement: ISO 31000 cyber risk assessment updated prior to v2.3 release.
+    evidence_refs:
+      - HEOA-RISK-REG-2026.xlsx
+
+  - control_id: ICAB-RSK-02
+    status: partially_implemented
+    maturity_level: 3
+    supplier_statement: Risk treatment plan exists, but executive sign-off on two AI risks is pending.
+    auditor_notes: Residual risk acceptance lacks formal sign-off for AI operational drift.
+    evidence_refs:
+      - HEOA-RTP-2026.docx
+
+  - control_id: ICAB-IAM-01
+    status: implemented
+    maturity_level: 4
+    supplier_statement: RBAC enforced across Kubernetes clusters and EO storage buckets.
+    evidence_refs:
+      - iam-rbac-export.json
+
+  - control_id: ICAB-IAM-02
+    status: implemented
+    maturity_level: 4
+    supplier_statement: FIDO2/TOTP MFA mandatory for all engineering and admin sessions.
+    evidence_refs:
+      - idp-mfa-policy.json
+
+  - control_id: ICAB-DAT-01
+    status: implemented
+    maturity_level: 4
+    supplier_statement: EO imagery and model weights classified as Mission Restricted.
+    evidence_refs:
+      - HEOA-ASSET-INV.csv
+
+  - control_id: ICAB-DAT-02
+    status: implemented
+    maturity_level: 4
+    supplier_statement: AES-256 encryption at rest and TLS 1.3 enforced across all endpoints.
+    evidence_refs:
+      - artifacts/pipeline_config.yaml
+
+  - control_id: ICAB-DAT-03
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Immutable daily snapshots with quarterly restoration tests.
+    evidence_refs:
+      - backup-restore-drill-q3.pdf
+
+  - control_id: ICAB-ENG-01
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Threat modeling and peer review required before merge to main.
+    evidence_refs:
+      - HEOA-SSDLC-SOP.md
+
+  - control_id: ICAB-ENG-02
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Automated SBOM and SHA-256 provenance generated in CI pipeline.
+    evidence_refs:
+      - artifacts/ai_bom.json
+
+  - control_id: ICAB-ENG-03
+    status: implemented
+    maturity_level: 3
+    supplier_statement: Weekly SAST/SCA scans with 14-day SLA for critical CVEs.
+    evidence_refs:
+      - ci-trivy-sarif-summary.json
+
+  - control_id: ICAB-ENG-04
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Staging and production accounts isolated with change-board approval.
+    evidence_refs:
+      - change-tickets-q4.csv
+
+  - control_id: ICAB-SUP-01
+    status: implemented
+    maturity_level: 3
+    supplier_statement: Annual security reviews performed for cloud and data sub-suppliers.
+    evidence_refs:
+      - vendor-dd-2026.pdf
+
+  - control_id: ICAB-SUP-02
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Shared responsibility matrix documented for EU cloud hosting.
+    evidence_refs:
+      - cloud-srm-eu.pdf
+
+  - control_id: ICAB-SUP-03
+    status: implemented
+    maturity_level: 3
+    supplier_statement: Right-to-audit and 24h incident notification clauses in sub-contracts.
+    evidence_refs:
+      - subtier-security-addendum.pdf
+
+  - control_id: ICAB-MON-01
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Centralized SIEM collects logs with standard retention configured.
+    auditor_notes: Supplier stated 365-day retention; requires technical config verification.
+    evidence_refs:
+      - artifacts/pipeline_config.yaml
+
+  - control_id: ICAB-MON-02
+    status: implemented
+    maturity_level: 3
+    supplier_statement: SIEM alerting active for infrastructure intrusion and IAM anomalies.
+    evidence_refs:
+      - siem-alert-rules.yaml
+
+  - control_id: ICAB-MON-03
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Incident response plan tested in October 2026 tabletop exercise.
+    evidence_refs:
+      - irp-tabletop-oct2026.pdf
+
+  # --- ISO/IEC 42001:2023 Controls ---
+  - control_id: AIMS-GOV-01
+    status: partially_implemented
+    maturity_level: 2
+    supplier_statement: Draft Responsible AI guidelines exist internally, awaiting board approval.
+    auditor_notes: Not yet formally incorporated into the corporate Information Security Policy.
+    evidence_refs:
+      - draft-ai-policy-v0.4.md
+
+  - control_id: AIMS-GOV-02
+    status: implemented
+    maturity_level: 3
+    supplier_statement: ML Lead designated as technical model owner.
+    evidence_refs:
+      - HEOA-RACI-v3.xlsx
+
+  - control_id: AIMS-GOV-03
+    status: not_implemented
+    maturity_level: 1
+    supplier_statement: General cyber awareness completed, no AI-specific safety training yet.
+    auditor_notes: Net-new AI gap; operators lack training on ML failure modes and automation bias.
+
+  - control_id: AIMS-RSK-01
+    status: partially_implemented
+    maturity_level: 2
+    supplier_statement: Classical cyber threats assessed, but poisoning and drift vectors omitted.
+    auditor_notes: Risk assessment template lacks ML-specific threat taxonomy.
+
+  - control_id: AIMS-RSK-02
+    status: not_implemented
+    maturity_level: 0
+    supplier_statement: No formal AI System Impact Assessment conducted prior to staging handover.
+    auditor_notes: Critical ISO 42001 Clause 6.1.4 net-new AI gap.
+
+  - control_id: AIMS-LIF-01
+    status: implemented
+    maturity_level: 3
+    supplier_statement: ML lifecycle stage gates defined for data freeze and training reproducibility.
+    evidence_refs:
+      - ml-lifecycle-sop.md
+
+  - control_id: AIMS-LIF-02
+    status: partially_implemented
+    maturity_level: 2
+    supplier_statement: Standard F1 validation executed, but adversarial robustness tests incomplete.
+    auditor_notes: Cloud-occlusion stress testing performed; adversarial evasion tests missing.
+
+  - control_id: AIMS-DAT-01
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Copernicus and synthetic datasets catalogued with licensing and SHA-256.
+    evidence_refs:
+      - artifacts/ai_bom.json
+
+  - control_id: AIMS-DAT-02
+    status: partially_implemented
+    maturity_level: 2
+    supplier_statement: Checksums verified on archive ingestion; label QA sampling is ad-hoc.
+    auditor_notes: No documented anti-poisoning review for synthetic smoke augmentation batches.
+
+  - control_id: AIMS-SUP-01
+    status: implemented
+    maturity_level: 3
+    supplier_statement: ONNX Runtime and base weights vetted against internal approved list.
+    evidence_refs:
+      - artifacts/ai_bom.json
+
+  - control_id: AIMS-SUP-02
+    status: implemented
+    maturity_level: 4
+    supplier_statement: AI-BOM generated automatically with SHA-256 digests for weights and datasets.
+    evidence_refs:
+      - artifacts/ai_bom.json
+
+  - control_id: AIMS-HUM-01
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Triage UI requires analyst approval before downstream alert dispatch.
+    auditor_notes: Claimed enforced in pipeline config; verify human_approval_required flag.
+    evidence_refs:
+      - artifacts/pipeline_config.yaml
+
+  - control_id: AIMS-TRN-01
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Complete Model Card maintained alongside each release tag.
+    evidence_refs:
+      - artifacts/model_card.yaml
+
+  - control_id: AIMS-MON-01
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Inference request IDs and model versions logged with 365-day retention.
+    auditor_notes: Verify actual retention configuration in pipeline_config.yaml.
+    evidence_refs:
+      - artifacts/pipeline_config.yaml
+
+  - control_id: AIMS-MON-02
+    status: partially_implemented
+    maturity_level: 2
+    supplier_statement: Drift monitoring module integrated in code; scheduled to enable in production.
+    auditor_notes: Verify whether drift_monitoring.enabled is active in deployment config.
+    evidence_refs:
+      - artifacts/pipeline_config.yaml
+
+  - control_id: AIMS-MON-03
+    status: partially_implemented
+    maturity_level: 2
+    supplier_statement: General cyber IRP exists, but lacks rollback triggers for AI safety regressions.
+    auditor_notes: AI incident annex drafted but untested.
+
+  # --- NIST AI RMF 1.0 Subcategories ---
+  - control_id: NIST-GOV-1.1
+    status: implemented
+    maturity_level: 3
+    supplier_statement: Regulatory obligations mapped to European space and AI policies.
+    evidence_refs:
+      - HEOA-CPL-REG.xlsx
+
+  - control_id: NIST-GOV-1.3
+    status: partially_implemented
+    maturity_level: 2
+    supplier_statement: Change board reviews releases, without explicit AI risk-tier gating.
+    auditor_notes: Release checklist does not escalate high-tier AI changes separately.
+
+  - control_id: NIST-GOV-2.1
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Clear escalation path from ML Lead to CISO and Program Director.
+    evidence_refs:
+      - HEOA-RACI-v3.xlsx
+
+  - control_id: NIST-GOV-6.1
+    status: implemented
+    maturity_level: 3
+    supplier_statement: Third-party AI vendor policy covers open-source weights and external datasets.
+    evidence_refs:
+      - vendor-dd-2026.pdf
+
+  - control_id: NIST-MAP-1.1
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Intended mission purpose and prohibited uses documented in Model Card.
+    evidence_refs:
+      - artifacts/model_card.yaml
+
+  - control_id: NIST-MAP-2.3
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Cloud-mask limitations and spectral calibration bounds documented.
+    evidence_refs:
+      - artifacts/model_card.yaml
+
+  - control_id: NIST-MAP-3.4
+    status: not_implemented
+    maturity_level: 1
+    supplier_statement: No formal operator cognitive workload or explainability usability study conducted.
+    auditor_notes: Analysts lack calibrated uncertainty intervals in the triage interface.
+
+  - control_id: NIST-MAP-5.1
+    status: not_implemented
+    maturity_level: 0
+    supplier_statement: Mission and stakeholder harm matrix not yet produced for false negatives.
+    auditor_notes: Maps to missing AI System Impact Assessment (AIMS-RSK-02).
+
+  - control_id: NIST-MEA-1.1
+    status: implemented
+    maturity_level: 4
+    supplier_statement: Quantitative benchmark suite tracks macro-F1, precision, recall, and FNR.
+    evidence_refs:
+      - artifacts/model_card.yaml
+
+  - control_id: NIST-MEA-2.5
+    status: partially_implemented
+    maturity_level: 3
+    supplier_statement: Cloud-occluded evaluation completed; Sentinel-2C sensor shift not yet tested.
+    auditor_notes: Out-of-distribution testing partial for next-generation satellite sensors.
+
+  - control_id: NIST-MEA-2.7
+    status: not_implemented
+    maturity_level: 1
+    supplier_statement: No adversarial evasion or poisoning test suite executed yet.
+    auditor_notes: OWASP ML Top 10 testing missing from CI/CD validation.
+
+  - control_id: NIST-MEA-2.11
+    status: not_implemented
+    maturity_level: 1
+    supplier_statement: Aggregate F1 reported, without regional biome or seasonal error disaggregation.
+    auditor_notes: Net-new AI gap; biome-level false-negative disparity unknown.
+
+  - control_id: NIST-MAN-1.3
+    status: partially_implemented
+    maturity_level: 2
+    supplier_statement: Cyber risks signed off, AI-specific residual risks still pending review.
+    evidence_refs:
+      - HEOA-RTP-2026.docx
+
+  - control_id: NIST-MAN-2.2
+    status: partially_implemented
+    maturity_level: 2
+    supplier_statement: Deterministic NDVI fallback exists in config, but automated kill-switch untested.
+    evidence_refs:
+      - artifacts/pipeline_config.yaml
+
+  - control_id: NIST-MAN-3.1
+    status: implemented
+    maturity_level: 4
+    supplier_statement: AI-BOM dependencies scanned weekly for CVEs and license compliance.
+    evidence_refs:
+      - artifacts/ai_bom.json
+
+  - control_id: NIST-MAN-4.1
+    status: not_implemented
+    maturity_level: 1
+    supplier_statement: Post-deployment drift telemetry and operator feedback loop not yet active.
+    auditor_notes: Consistent with disabled drift_monitoring in pipeline_config.yaml.

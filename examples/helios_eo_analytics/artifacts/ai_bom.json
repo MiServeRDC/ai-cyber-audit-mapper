@@ -1,0 +1,31 @@
+{
+  "system_name": "Helios EO Wildfire Anomaly Detector",
+  "release_tag": "heoa-eo-v2.3.1",
+  "model_artifacts": [
+    {
+      "name": "sentinel2_wildfire_v2_3_1.onnx",
+      "framework": "onnx",
+      "sha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "eu-sentinel2-wildfire-curated-2025",
+      "source": "ESA/Copernicus Open Access Hub + HEOA labeled archive",
+      "license": "Copernicus-Open-Data-v1",
+      "sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+    },
+    {
+      "name": "synthetic-smoke-augmentation-v1",
+      "source": "HEOA internal simulation pipeline",
+      "license": "HEOA-Proprietary",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "dependencies": [
+    "onnxruntime==1.19.2",
+    "numpy==2.1.3",
+    "rasterio==1.4.2",
+    "pydantic==2.10.1"
+  ]
+}

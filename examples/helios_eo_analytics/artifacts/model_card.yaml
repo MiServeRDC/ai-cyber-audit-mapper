@@ -1,0 +1,21 @@
+model_id: sentinel2-wildfire-anomaly-v2
+version: "2.3.1"
+owner: Helios Earth Observation Analytics (HEOA) - ML Engineering
+intended_use: >-
+  Multi-spectral thermal and smoke anomaly scoring over Copernicus Sentinel-2 L2A
+  imagery tiles to support ground-segment early-warning triage.
+out_of_scope_uses:
+  - Autonomous emergency dispatch without human analyst confirmation
+  - Night-time or polar-winter optical scenes without SAR fusion
+known_limitations:
+  - Recall drops under dense cloud cover (>65% cloud mask) and high solar glint over water
+  - Uncalibrated against post-2025 Sentinel-2C spectral response shifts
+human_oversight_protocol: >-
+  Ground-segment analysts must inspect high-confidence tiles (>=0.75) in the triage UI
+  and confirm or reject alerts before downstream dissemination.
+evaluation_metrics:
+  macro_f1: 0.914
+  precision: 0.928
+  recall: 0.901
+  false_negative_rate_clear_sky: 0.032
+  cloud_occluded_f1: 0.741

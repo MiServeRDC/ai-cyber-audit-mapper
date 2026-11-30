@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber &amp; AI Internal Audit Report — ESA-SC-AUD-2026-042</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f4c81;
+      --crit: #b91c1c;
+      --high: #c2410c;
+      --med: #b45309;
+      --low: #15803d;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      margin: 0;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2.25rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    h1 { color: var(--accent); margin-top: 0; border-bottom: 2px solid var(--border); padding-bottom: 0.75rem; }
+    h2 { color: var(--accent); margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    h3 { margin-bottom: 0.35rem; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      background: #f1f5f9;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .kpi {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      background: #ffffff;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.35rem; font-weight: 700; margin-top: 0.2rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 0.55rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .badge-critical, .badge-fail, .badge-unsatisfactory { background: var(--crit); }
+    .badge-high, .badge-missing, .badge-needs-improvement { background: var(--high); }
+    .badge-medium, .badge-warn { background: var(--med); }
+    .badge-low, .badge-pass, .badge-satisfactory { background: var(--low); }
+    .finding-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 0.9rem;
+      background: #fcfdff;
+    }
+    code { background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.85em; }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .container { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Cyber &amp; AI Internal Audit Report</h1>
+
+    <div class="meta-grid">
+      <div><strong>Audit ID:</strong> ESA-SC-AUD-2026-042</div>
+      <div><strong>Audit Date:</strong> 2026-11-30</div>
+      <div><strong>Auditor:</strong> Cyber Internal Audit Section (Simulated Engagement)</div>
+      <div><strong>Supplier:</strong> Helios Earth Observation Analytics (HEOA)</div>
+      <div><strong>System:</strong> Sentinel-2 Wildfire Anomaly Detection Pipeline (v2.3.1)</div>
+      <div><strong>Scope:</strong> Pre-acceptance supply chain cyber and AI internal audit covering ground-segment inference infrastructure, model governance, data provenance, and operational assurance.</div>
+    </div>
+
+    <h2>1. Executive Summary</h2>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Assurance Rating</div>
+        <div class="kpi-val">
+          <span class="badge badge-unsatisfactory">
+            Unsatisfactory
+          </span>
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Compliance Rate</div>
+        <div class="kpi-val">73.1%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Average Maturity</div>
+        <div class="kpi-val">2.83 / 5.0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Findings (C / H / M / L)</div>
+        <div class="kpi-val">
+          3 / 8 / 5 / 5
+        </div>
+      </div>
+    </div>
+
+    <h2>2. Framework Integration &amp; Crosswalk Coverage</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Target AI Framework</th>
+          <th>Total Controls</th>
+          <th>Mapped from ICAB</th>
+          <th>Equivalent</th>
+          <th>Extends</th>
+          <th>Supports</th>
+          <th>Net-New AI Gaps</th>
+          <th>Weighted Coverage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ISO_42001</strong></td>
+          <td>16</td>
+          <td>12</td>
+          <td>0</td>
+          <td>8</td>
+          <td>4</td>
+          <td>4</td>
+          <td><strong>44.7%</strong></td>
+        </tr>
+        <tr>
+          <td><strong>NIST_AI_RMF</strong></td>
+          <td>16</td>
+          <td>10</td>
+          <td>2</td>
+          <td>3</td>
+          <td>5</td>
+          <td>6</td>
+          <td><strong>36.2%</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Domain Maturity &amp; Compliance Scorecard</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Framework</th>
+          <th>Domain</th>
+          <th>Applicable</th>
+          <th>Implemented</th>
+          <th>Partial</th>
+          <th>Not Impl.</th>
+          <th>Compliance %</th>
+          <th>Avg Maturity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ICAB</td>
+          <td>Governance</td>
+          <td>3</td>
+          <td>3</td>
+          <td>0</td>
+          <td>0</td>
+          <td>100.0%</td>
+          <td>3.67</td>
+        </tr>
+        <tr>
+          <td>ICAB</td>
+          <td>Risk Management</td>
+          <td>2</td>
+          <td>1</td>
+          <td>1</td>
+          <td>0</td>
+          <td>75.0%</td>
+          <td>3.5</td>
+        </tr>
+        <tr>
+          <td>ICAB</td>
+          <td>Access &amp; Identity</td>
+          <td>2</td>
+          <td>2</td>
+          <td>0</td>
+          <td>0</td>
+          <td>100.0%</td>
+          <td>4.0</td>
+        </tr>
+        <tr>
+          <td>ICAB</td>
+          <td>Data Protection</td>
+          <td>3</td>
+          <td>3</td>
+          <td>0</td>
+          <td>0</td>
+          <td>100.0%</td>
+          <td>4.0</td>
+        </tr>
+        <tr>
+          <td>ICAB</td>
+          <td>Secure Engineering</td>
+          <td>4</td>
+          <td>4</td>
+          <td>0</td>
+          <td>0</td>
+          <td>100.0%</td>
+          <td>3.75</td>
+        </tr>
+        <tr>
+          <td>ICAB</td>
+          <td>Supply Chain Assurance</td>
+          <td>3</td>
+          <td>3</td>
+          <td>0</td>
+          <td>0</td>
+          <td>100.0%</td>
+          <td>3.33</td>
+        </tr>
+        <tr>
+          <td>ICAB</td>
+          <td>Logging &amp; Incident Response</td>
+          <td>3</td>
+          <td>2</td>
+          <td>1</td>
+          <td>0</td>
+          <td>83.3%</td>
+          <td>3.0</td>
+        </tr>
+        <tr>
+          <td>ISO_42001</td>
+          <td>Context &amp; Leadership</td>
+          <td>3</td>
+          <td>1</td>
+          <td>1</td>
+          <td>1</td>
+          <td>50.0%</td>
+          <td>2.0</td>
+        </tr>
+        <tr>
+          <td>ISO_42001</td>
+          <td>AI Risk &amp; Impact Assessment</td>
+          <td>2</td>
+          <td>0</td>
+          <td>1</td>
+          <td>1</td>
+          <td>25.0%</td>
+          <td>1.0</td>
+        </tr>
+        <tr>
+          <td>ISO_42001</td>
+          <td>AI Governance &amp; Lifecycle</td>
+          <td>2</td>
+          <td>1</td>
+          <td>1</td>
+          <td>0</td>
+          <td>75.0%</td>
+          <td>2.5</td>
+        </tr>
+        <tr>
+          <td>ISO_42001</td>
+          <td>Data &amp; Third-Party Assurance</td>
+          <td>4</td>
+          <td>3</td>
+          <td>1</td>
+          <td>0</td>
+          <td>87.5%</td>
+          <td>3.25</td>
+        </tr>
+        <tr>
+          <td>ISO_42001</td>
+          <td>Transparency &amp; Human Oversight</td>
+          <td>2</td>
+          <td>1</td>
+          <td>1</td>
+          <td>0</td>
+          <td>75.0%</td>
+          <td>3.0</td>
+        </tr>
+        <tr>
+          <td>ISO_42001</td>
+          <td>Monitoring &amp; Continual Improvement</td>
+          <td>3</td>
+          <td>0</td>
+          <td>3</td>
+          <td>0</td>
+          <td>50.0%</td>
+          <td>1.67</td>
+        </tr>
+        <tr>
+          <td>NIST_AI_RMF</td>
+          <td>GOVERN</td>
+          <td>4</td>
+          <td>3</td>
+          <td>1</td>
+          <td>0</td>
+          <td>87.5%</td>
+          <td>3.0</td>
+        </tr>
+        <tr>
+          <td>NIST_AI_RMF</td>
+          <td>MAP</td>
+          <td>4</td>
+          <td>2</td>
+          <td>0</td>
+          <td>2</td>
+          <td>50.0%</td>
+          <td>2.25</td>
+        </tr>
+        <tr>
+          <td>NIST_AI_RMF</td>
+          <td>MEASURE</td>
+          <td>4</td>
+          <td>1</td>
+          <td>1</td>
+          <td>2</td>
+          <td>37.5%</td>
+          <td>2.25</td>
+        </tr>
+        <tr>
+          <td>NIST_AI_RMF</td>
+          <td>MANAGE</td>
+          <td>4</td>
+          <td>1</td>
+          <td>2</td>
+          <td>1</td>
+          <td>50.0%</td>
+          <td>2.0</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Technical Evidence Verification (Audit Trail)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Check ID</th>
+          <th>Check Name</th>
+          <th>Controls</th>
+          <th>Status</th>
+          <th>SHA-256 Digest</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>EV-01</code></td>
+          <td>Model Card Completeness</td>
+          <td>AIMS-TRN-01, NIST-MAP-1.1, NIST-MAP-2.3</td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td><code>e64f6cf5d33e...</code></td>
+          <td>Verified model_card.yaml for model &#39;sentinel2-wildfire-anomaly-v2&#39; (v2.3.1) with all required transparency fields.</td>
+        </tr>
+        <tr>
+          <td><code>EV-02</code></td>
+          <td>AI-BOM Provenance &amp; Hashing</td>
+          <td>ICAB-ENG-02, AIMS-SUP-02, NIST-MAN-3.1</td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td><code>7354ec380f42...</code></td>
+          <td>Verified AI-BOM with 1 model artifact(s) and 2 dataset(s) with cryptographic hashes.</td>
+        </tr>
+        <tr>
+          <td><code>EV-03A</code></td>
+          <td>Pipeline Cryptography (At-Rest &amp; TLS)</td>
+          <td>ICAB-DAT-02</td>
+          <td><span class="badge badge-pass">pass</span></td>
+          <td><code>3123a37d561d...</code></td>
+          <td>Verified encryption_at_rest=true and tls_enabled=true.</td>
+        </tr>
+        <tr>
+          <td><code>EV-03B</code></td>
+          <td>Inference Audit Logging &amp; Retention</td>
+          <td>ICAB-MON-01, AIMS-MON-01</td>
+          <td><span class="badge badge-fail">fail</span></td>
+          <td><code>3123a37d561d...</code></td>
+          <td>Audit logging deficiency: audit_logging.retention_days (90) is below 180 days.</td>
+        </tr>
+        <tr>
+          <td><code>EV-03C</code></td>
+          <td>Drift Monitoring &amp; Human Approval Gate</td>
+          <td>AIMS-HUM-01, AIMS-MON-02, NIST-MAN-2.2, NIST-MAN-4.1</td>
+          <td><span class="badge badge-fail">fail</span></td>
+          <td><code>3123a37d561d...</code></td>
+          <td>AI operational control gap: drift_monitoring.enabled is not true; human_approval_required is not true.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Audit Findings &amp; Non-Conformities</h2>
+      <div class="finding-card">
+        <h3>
+          FND-002 — Technical Evidence Contradiction: Centralized Audit Logging &amp; Log Retention (ICAB-MON-01)
+          <span class="badge badge-critical">critical</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>evidence_contradiction</code> |
+          <strong>Controls:</strong> ICAB-MON-01 |
+          <strong>Owner:</strong> Platform &amp; Security Engineering Lead |
+          <strong>Target SLA:</strong> 30 days
+        </p>
+        <p><strong>Observation:</strong> [EV-03B FAIL] Audit logging deficiency: audit_logging.retention_days (90) is below 180 days.</p>
+        <p><strong>Recommendation:</strong> Extend ICAB-MON-01 logging schemas to include AI inference correlation IDs, model version, and override events.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-009 — Technical Evidence Contradiction: Human Oversight &amp; Override Mechanisms (AIMS-HUM-01)
+          <span class="badge badge-critical">critical</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>evidence_contradiction</code> |
+          <strong>Controls:</strong> AIMS-HUM-01 |
+          <strong>Owner:</strong> Lead ML Engineer |
+          <strong>Target SLA:</strong> 30 days
+        </p>
+        <p><strong>Observation:</strong> [EV-03C FAIL] AI operational control gap: drift_monitoring.enabled is not true; human_approval_required is not true.</p>
+        <p><strong>Recommendation:</strong> Mandate documented human-oversight thresholds and verified override gates for autonomous or decision-support AI.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-010 — Technical Evidence Contradiction: AI Inference Logging &amp; Decision Traceability (AIMS-MON-01)
+          <span class="badge badge-critical">critical</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>evidence_contradiction</code> |
+          <strong>Controls:</strong> AIMS-MON-01 |
+          <strong>Owner:</strong> Platform &amp; Security Engineering Lead |
+          <strong>Target SLA:</strong> 30 days
+        </p>
+        <p><strong>Observation:</strong> [EV-03B FAIL] Audit logging deficiency: audit_logging.retention_days (90) is below 180 days.</p>
+        <p><strong>Recommendation:</strong> Extend ICAB-MON-01 logging schemas to include AI inference correlation IDs, model version, and override events.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-004 — Control Implementation Gap: AI Competence &amp; Responsible Engineering Training (AIMS-GOV-03)
+          <span class="badge badge-high">high</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>assessment_gap</code> |
+          <strong>Controls:</strong> AIMS-GOV-03 |
+          <strong>Owner:</strong> AI &amp; Security Governance Lead |
+          <strong>Target SLA:</strong> 45 days
+        </p>
+        <p><strong>Observation:</strong> Net-new AI gap; operators lack training on ML failure modes and automation bias.</p>
+        <p><strong>Recommendation:</strong> Introduce a mandatory AI engineering and operator safety competence check into supplier onboarding audits.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-006 — Control Implementation Gap: AI System Impact Assessment (AIMS-RSK-02)
+          <span class="badge badge-high">high</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>assessment_gap</code> |
+          <strong>Controls:</strong> AIMS-RSK-02 |
+          <strong>Owner:</strong> Risk &amp; Compliance Manager |
+          <strong>Target SLA:</strong> 45 days
+        </p>
+        <p><strong>Observation:</strong> Critical ISO 42001 Clause 6.1.4 net-new AI gap.</p>
+        <p><strong>Recommendation:</strong> Require an AI System Impact Assessment (AIIA) before production release of mission-relevant AI components.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-011 — Technical Evidence Contradiction: Continuous Model Performance &amp; Drift Monitoring (AIMS-MON-02)
+          <span class="badge badge-high">high</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>evidence_contradiction</code> |
+          <strong>Controls:</strong> AIMS-MON-02 |
+          <strong>Owner:</strong> Platform &amp; Security Engineering Lead |
+          <strong>Target SLA:</strong> 45 days
+        </p>
+        <p><strong>Observation:</strong> Verify whether drift_monitoring.enabled is active in deployment config. [EV-03C FAIL] AI operational control gap: drift_monitoring.enabled is not true; human_approval_required is not true.</p>
+        <p><strong>Recommendation:</strong> Add automated data/concept drift telemetry and accuracy degradation alerts alongside SIEM monitoring.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-014 — Control Implementation Gap: Operator Proficiency &amp; Human Oversight Context (NIST-MAP-3.4)
+          <span class="badge badge-high">high</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>assessment_gap</code> |
+          <strong>Controls:</strong> NIST-MAP-3.4 |
+          <strong>Owner:</strong> Risk &amp; Compliance Manager |
+          <strong>Target SLA:</strong> 45 days
+        </p>
+        <p><strong>Observation:</strong> Analysts lack calibrated uncertainty intervals in the triage interface.</p>
+        <p><strong>Recommendation:</strong> Audit operator workflows and explainability cues supporting human-in-the-loop review.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-017 — Control Implementation Gap: Adversarial &amp; Data Poisoning Security Evaluation (NIST-MEA-2.7)
+          <span class="badge badge-high">high</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>assessment_gap</code> |
+          <strong>Controls:</strong> NIST-MEA-2.7 |
+          <strong>Owner:</strong> Lead ML Engineer |
+          <strong>Target SLA:</strong> 45 days
+        </p>
+        <p><strong>Observation:</strong> OWASP ML Top 10 testing missing from CI/CD validation.</p>
+        <p><strong>Recommendation:</strong> Complement OWASP ASVS checks with adversarial ML robustness testing per OWASP ML Top 10.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-018 — Control Implementation Gap: Subgroup Error &amp; Bias Evaluation (NIST-MEA-2.11)
+          <span class="badge badge-high">high</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>assessment_gap</code> |
+          <strong>Controls:</strong> NIST-MEA-2.11 |
+          <strong>Owner:</strong> Lead ML Engineer |
+          <strong>Target SLA:</strong> 45 days
+        </p>
+        <p><strong>Observation:</strong> Net-new AI gap; biome-level false-negative disparity unknown.</p>
+        <p><strong>Recommendation:</strong> Require slice-based error disparity metrics across operational regimes (e.g., sensor modes, geographies).</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-020 — Technical Evidence Contradiction: Fail-Safe Deactivation &amp; Fallback Mechanisms (NIST-MAN-2.2)
+          <span class="badge badge-high">high</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>evidence_contradiction</code> |
+          <strong>Controls:</strong> NIST-MAN-2.2 |
+          <strong>Owner:</strong> Risk &amp; Compliance Manager |
+          <strong>Target SLA:</strong> 45 days
+        </p>
+        <p><strong>Observation:</strong> Control only partially implemented. [EV-03C FAIL] AI operational control gap: drift_monitoring.enabled is not true; human_approval_required is not true.</p>
+        <p><strong>Recommendation:</strong> Require tested model bypass/deactivation controls and deterministic fallback paths.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-021 — Technical Evidence Contradiction: Post-Deployment Drift &amp; Incident Monitoring (NIST-MAN-4.1)
+          <span class="badge badge-high">high</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>evidence_contradiction</code> |
+          <strong>Controls:</strong> NIST-MAN-4.1 |
+          <strong>Owner:</strong> Risk &amp; Compliance Manager |
+          <strong>Target SLA:</strong> 45 days
+        </p>
+        <p><strong>Observation:</strong> Consistent with disabled drift_monitoring in pipeline_config.yaml. [EV-03C FAIL] AI operational control gap: drift_monitoring.enabled is not true; human_approval_required is not true.</p>
+        <p><strong>Recommendation:</strong> Feed model drift alerts and operator override rates into centralized monitoring dashboards.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-005 — Control Implementation Gap: AI-Specific Risk Assessment Process (AIMS-RSK-01)
+          <span class="badge badge-medium">medium</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>assessment_gap</code> |
+          <strong>Controls:</strong> AIMS-RSK-01 |
+          <strong>Owner:</strong> Risk &amp; Compliance Manager |
+          <strong>Target SLA:</strong> 60 days
+        </p>
+        <p><strong>Observation:</strong> Risk assessment template lacks ML-specific threat taxonomy.</p>
+        <p><strong>Recommendation:</strong> Append an AI Threat &amp; Failure-Mode Risk Catalog to the ICAB-RSK-01 risk assessment template.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-008 — Control Implementation Gap: Data Preparation, Labeling &amp; Poisoning Prevention (AIMS-DAT-02)
+          <span class="badge badge-medium">medium</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>assessment_gap</code> |
+          <strong>Controls:</strong> AIMS-DAT-02 |
+          <strong>Owner:</strong> Supply Chain Security Lead |
+          <strong>Target SLA:</strong> 60 days
+        </p>
+        <p><strong>Observation:</strong> No documented anti-poisoning review for synthetic smoke augmentation batches.</p>
+        <p><strong>Recommendation:</strong> Add cryptographic dataset checksums and annotation QA sampling checks to ICAB-DAT-03 audit workpapers.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-015 — Control Implementation Gap: Mission, Safety &amp; Stakeholder Impact Characterization (NIST-MAP-5.1)
+          <span class="badge badge-medium">medium</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>assessment_gap</code> |
+          <strong>Controls:</strong> NIST-MAP-5.1 |
+          <strong>Owner:</strong> Risk &amp; Compliance Manager |
+          <strong>Target SLA:</strong> 60 days
+        </p>
+        <p><strong>Observation:</strong> Maps to missing AI System Impact Assessment (AIMS-RSK-02).</p>
+        <p><strong>Recommendation:</strong> Add mission-impact and human-safety dimensions to the ICAB-RSK-01 impact scoring rubric.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-016 — Control Implementation Gap: Reliability, Accuracy &amp; Out-of-Distribution Testing (NIST-MEA-2.5)
+          <span class="badge badge-medium">medium</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>assessment_gap</code> |
+          <strong>Controls:</strong> NIST-MEA-2.5 |
+          <strong>Owner:</strong> Lead ML Engineer |
+          <strong>Target SLA:</strong> 60 days
+        </p>
+        <p><strong>Observation:</strong> Out-of-distribution testing partial for next-generation satellite sensors.</p>
+        <p><strong>Recommendation:</strong> Add out-of-distribution and noise-injection validation evidence to pre-deployment audit criteria.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-019 — Control Implementation Gap: Prioritized AI Risk Treatment &amp; Residual Acceptance (NIST-MAN-1.3)
+          <span class="badge badge-medium">medium</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>assessment_gap</code> |
+          <strong>Controls:</strong> NIST-MAN-1.3 |
+          <strong>Owner:</strong> Risk &amp; Compliance Manager |
+          <strong>Target SLA:</strong> 60 days
+        </p>
+        <p><strong>Observation:</strong> Control only partially implemented.</p>
+        <p><strong>Recommendation:</strong> Reuse ICAB-RSK-02 governance sign-off workflow for AI residual risks.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-001 — Control Implementation Gap: Risk Treatment &amp; Residual Risk Sign-Off (ICAB-RSK-02)
+          <span class="badge badge-low">low</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>assessment_gap</code> |
+          <strong>Controls:</strong> ICAB-RSK-02 |
+          <strong>Owner:</strong> Risk &amp; Compliance Manager |
+          <strong>Target SLA:</strong> 90 days
+        </p>
+        <p><strong>Observation:</strong> Residual risk acceptance lacks formal sign-off for AI operational drift.</p>
+        <p><strong>Recommendation:</strong> Reuse ICAB-RSK-02 governance sign-off workflow for AI residual risks.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-003 — Control Implementation Gap: AI Policy &amp; Governance Objectives (AIMS-GOV-01)
+          <span class="badge badge-low">low</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>assessment_gap</code> |
+          <strong>Controls:</strong> AIMS-GOV-01 |
+          <strong>Owner:</strong> AI &amp; Security Governance Lead |
+          <strong>Target SLA:</strong> 90 days
+        </p>
+        <p><strong>Observation:</strong> Not yet formally incorporated into the corporate Information Security Policy.</p>
+        <p><strong>Recommendation:</strong> Add an AI Governance Addendum to ICAB-GOV-01 covering acceptable AI use, risk appetite, and FAICP principles.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-007 — Control Implementation Gap: AI Verification, Validation &amp; Robustness Testing (AIMS-LIF-02)
+          <span class="badge badge-low">low</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>assessment_gap</code> |
+          <strong>Controls:</strong> AIMS-LIF-02 |
+          <strong>Owner:</strong> Platform &amp; Security Engineering Lead |
+          <strong>Target SLA:</strong> 90 days
+        </p>
+        <p><strong>Observation:</strong> Cloud-occlusion stress testing performed; adversarial evasion tests missing.</p>
+        <p><strong>Recommendation:</strong> Pair CI/CD security scans with standardized ML robustness and adversarial test suites prior to deployment.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-012 — Control Implementation Gap: AI Incident Reporting &amp; Corrective Action (AIMS-MON-03)
+          <span class="badge badge-low">low</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>assessment_gap</code> |
+          <strong>Controls:</strong> AIMS-MON-03 |
+          <strong>Owner:</strong> Platform &amp; Security Engineering Lead |
+          <strong>Target SLA:</strong> 90 days
+        </p>
+        <p><strong>Observation:</strong> AI incident annex drafted but untested.</p>
+        <p><strong>Recommendation:</strong> Add an AI Incident Annex to ICAB-MON-03 defining triggers for model rollback, isolation, and space program notification.</p>
+      </div>
+      <div class="finding-card">
+        <h3>
+          FND-013 — Control Implementation Gap: Risk-Tiered AI Review &amp; Approval Processes (NIST-GOV-1.3)
+          <span class="badge badge-low">low</span>
+        </h3>
+        <p>
+          <strong>Source:</strong> <code>assessment_gap</code> |
+          <strong>Controls:</strong> NIST-GOV-1.3 |
+          <strong>Owner:</strong> AI &amp; Security Governance Lead |
+          <strong>Target SLA:</strong> 90 days
+        </p>
+        <p><strong>Observation:</strong> Release checklist does not escalate high-tier AI changes separately.</p>
+        <p><strong>Recommendation:</strong> Tie release approval boards in ICAB-ENG-04 to a 3-tier AI criticality classification.</p>
+      </div>
+
+    <h2>6. ISO 31000 Risk Register</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Risk ID</th>
+          <th>Risk Scenario</th>
+          <th>Domain</th>
+          <th>Inherent (L&times;I)</th>
+          <th>Control Eff.</th>
+          <th>Residual Score</th>
+          <th>Risk Level</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>RSK-02</code></td>
+          <td>Uncontrolled Autonomous Decisions Without Human Oversight</td>
+          <td>Human Oversight &amp; Safety</td>
+          <td>20 (4&times;5)</td>
+          <td>12.2%</td>
+          <td><strong>18.17</strong></td>
+          <td><span class="badge badge-critical">critical</span></td>
+        </tr>
+        <tr>
+          <td><code>RSK-01</code></td>
+          <td>Training Data Poisoning &amp; Unverified Dataset Provenance</td>
+          <td>Data &amp; AI Supply Chain</td>
+          <td>20 (4&times;5)</td>
+          <td>53.7%</td>
+          <td><strong>11.94</strong></td>
+          <td><span class="badge badge-high">high</span></td>
+        </tr>
+        <tr>
+          <td><code>RSK-03</code></td>
+          <td>Silent Model Drift &amp; Sensor Distribution Degradation</td>
+          <td>Operational Resilience</td>
+          <td>16 (4&times;4)</td>
+          <td>35.6%</td>
+          <td><strong>11.73</strong></td>
+          <td><span class="badge badge-high">high</span></td>
+        </tr>
+        <tr>
+          <td><code>RSK-06</code></td>
+          <td>Insufficient Inference Logging &amp; Forensic Blind Spots</td>
+          <td>Auditability &amp; Incident Response</td>
+          <td>12 (3&times;4)</td>
+          <td>44.4%</td>
+          <td><strong>8.0</strong></td>
+          <td><span class="badge badge-medium">medium</span></td>
+        </tr>
+        <tr>
+          <td><code>RSK-07</code></td>
+          <td>Undocumented Model Limitations &amp; Operational Misuse</td>
+          <td>Transparency &amp; Governance</td>
+          <td>12 (3&times;4)</td>
+          <td>67.5%</td>
+          <td><strong>5.92</strong></td>
+          <td><span class="badge badge-medium">medium</span></td>
+        </tr>
+        <tr>
+          <td><code>RSK-05</code></td>
+          <td>Opaque Third-Party AI Components &amp; Missing AI-BOM Traceability</td>
+          <td>Supply Chain Assurance</td>
+          <td>16 (4&times;4)</td>
+          <td>85.0%</td>
+          <td><strong>5.8</strong></td>
+          <td><span class="badge badge-medium">medium</span></td>
+        </tr>
+        <tr>
+          <td><code>RSK-08</code></td>
+          <td>Unclear AI Risk Accountability &amp; Unapproved Residual Risk</td>
+          <td>Governance &amp; Risk Management</td>
+          <td>12 (3&times;4)</td>
+          <td>70.8%</td>
+          <td><strong>5.63</strong></td>
+          <td><span class="badge badge-medium">medium</span></td>
+        </tr>
+        <tr>
+          <td><code>RSK-04</code></td>
+          <td>Unencrypted Mission Datasets &amp; Excessive Access Exposure</td>
+          <td>Data Protection &amp; IAM</td>
+          <td>15 (3&times;5)</td>
+          <td>90.0%</td>
+          <td><strong>4.87</strong></td>
+          <td><span class="badge badge-low">low</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>7. Prioritized Remediation Roadmap</h2>
+    <h3>Immediate (0–30 Days)</h3>
+    <ul>
+      <li><strong>FND-002</strong> (CRITICAL) — Technical Evidence Contradiction: Centralized Audit Logging &amp; Log Retention (ICAB-MON-01) <em>[Platform &amp; Security Engineering Lead]</em></li>
+      <li><strong>FND-009</strong> (CRITICAL) — Technical Evidence Contradiction: Human Oversight &amp; Override Mechanisms (AIMS-HUM-01) <em>[Lead ML Engineer]</em></li>
+      <li><strong>FND-010</strong> (CRITICAL) — Technical Evidence Contradiction: AI Inference Logging &amp; Decision Traceability (AIMS-MON-01) <em>[Platform &amp; Security Engineering Lead]</em></li>
+    </ul>
+
+    <h3>Short-Term (31–60 Days)</h3>
+    <ul>
+      <li><strong>FND-004</strong> (HIGH) — Control Implementation Gap: AI Competence &amp; Responsible Engineering Training (AIMS-GOV-03) <em>[AI &amp; Security Governance Lead]</em></li>
+      <li><strong>FND-006</strong> (HIGH) — Control Implementation Gap: AI System Impact Assessment (AIMS-RSK-02) <em>[Risk &amp; Compliance Manager]</em></li>
+      <li><strong>FND-011</strong> (HIGH) — Technical Evidence Contradiction: Continuous Model Performance &amp; Drift Monitoring (AIMS-MON-02) <em>[Platform &amp; Security Engineering Lead]</em></li>
+      <li><strong>FND-014</strong> (HIGH) — Control Implementation Gap: Operator Proficiency &amp; Human Oversight Context (NIST-MAP-3.4) <em>[Risk &amp; Compliance Manager]</em></li>
+      <li><strong>FND-017</strong> (HIGH) — Control Implementation Gap: Adversarial &amp; Data Poisoning Security Evaluation (NIST-MEA-2.7) <em>[Lead ML Engineer]</em></li>
+      <li><strong>FND-018</strong> (HIGH) — Control Implementation Gap: Subgroup Error &amp; Bias Evaluation (NIST-MEA-2.11) <em>[Lead ML Engineer]</em></li>
+      <li><strong>FND-020</strong> (HIGH) — Technical Evidence Contradiction: Fail-Safe Deactivation &amp; Fallback Mechanisms (NIST-MAN-2.2) <em>[Risk &amp; Compliance Manager]</em></li>
+      <li><strong>FND-021</strong> (HIGH) — Technical Evidence Contradiction: Post-Deployment Drift &amp; Incident Monitoring (NIST-MAN-4.1) <em>[Risk &amp; Compliance Manager]</em></li>
+      <li><strong>FND-005</strong> (MEDIUM) — Control Implementation Gap: AI-Specific Risk Assessment Process (AIMS-RSK-01) <em>[Risk &amp; Compliance Manager]</em></li>
+      <li><strong>FND-008</strong> (MEDIUM) — Control Implementation Gap: Data Preparation, Labeling &amp; Poisoning Prevention (AIMS-DAT-02) <em>[Supply Chain Security Lead]</em></li>
+      <li><strong>FND-015</strong> (MEDIUM) — Control Implementation Gap: Mission, Safety &amp; Stakeholder Impact Characterization (NIST-MAP-5.1) <em>[Risk &amp; Compliance Manager]</em></li>
+      <li><strong>FND-016</strong> (MEDIUM) — Control Implementation Gap: Reliability, Accuracy &amp; Out-of-Distribution Testing (NIST-MEA-2.5) <em>[Lead ML Engineer]</em></li>
+      <li><strong>FND-019</strong> (MEDIUM) — Control Implementation Gap: Prioritized AI Risk Treatment &amp; Residual Acceptance (NIST-MAN-1.3) <em>[Risk &amp; Compliance Manager]</em></li>
+    </ul>
+
+    <h3>Medium-Term (61–90 Days)</h3>
+    <ul>
+      <li><strong>FND-001</strong> (LOW) — Control Implementation Gap: Risk Treatment &amp; Residual Risk Sign-Off (ICAB-RSK-02) <em>[Risk &amp; Compliance Manager]</em></li>
+      <li><strong>FND-003</strong> (LOW) — Control Implementation Gap: AI Policy &amp; Governance Objectives (AIMS-GOV-01) <em>[AI &amp; Security Governance Lead]</em></li>
+      <li><strong>FND-007</strong> (LOW) — Control Implementation Gap: AI Verification, Validation &amp; Robustness Testing (AIMS-LIF-02) <em>[Platform &amp; Security Engineering Lead]</em></li>
+      <li><strong>FND-012</strong> (LOW) — Control Implementation Gap: AI Incident Reporting &amp; Corrective Action (AIMS-MON-03) <em>[Platform &amp; Security Engineering Lead]</em></li>
+      <li><strong>FND-013</strong> (LOW) — Control Implementation Gap: Risk-Tiered AI Review &amp; Approval Processes (NIST-GOV-1.3) <em>[AI &amp; Security Governance Lead]</em></li>
+    </ul>
+  </div>
+</body>
+</html>

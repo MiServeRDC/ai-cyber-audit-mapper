@@ -1,0 +1,13 @@
+service_name: heoa-eo-inference-pipeline
+environment: staging-pre-acceptance
+encryption_at_rest: true
+tls_enabled: true
+human_approval_required: false
+audit_logging:
+  enabled: true
+  retention_days: 90
+  siem_forwarding: true
+drift_monitoring:
+  enabled: false
+  psi_threshold: 0.25
+fallback_mode: deterministic_ndvi_threshold
