@@ -228,7 +228,7 @@ def audit(
             f"[bold]Avg Maturity:[/bold] {report.overall_maturity}/5.0\n"
             f"[bold]Findings:[/bold] {len(report.findings)} | "
             f"[bold]Control Gaps:[/bold] {len(report.gaps)}",
-            title=f"Audit Summary — {report.metadata.audit_id}",
+            title=f"Audit Summary: {report.metadata.audit_id}",
         )
     )
 

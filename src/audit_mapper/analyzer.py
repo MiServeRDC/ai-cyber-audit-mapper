@@ -361,7 +361,7 @@ def analyze_audit(
     mappings: list[CrosswalkMapping],
     evidence_checks: list[EvidenceCheckResult] | None = None,
 ) -> AnalysisSummary:
-    """Execute end-to-end crosswalk coverage, gap detection, and finding generation."""
+    """Run crosswalk coverage, gap detection, and finding generation."""
     crosswalk_summaries = compute_crosswalk_coverage(registry, mappings)
     effective_states = reconcile_control_states(assessment, registry, evidence_checks)
     domain_scores = compute_domain_scores(effective_states)

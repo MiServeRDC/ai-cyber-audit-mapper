@@ -3,7 +3,7 @@ name: Industrial Cyber Audit Baseline (ICAB)
 version: "1.0"
 description: >-
   Standards-aligned baseline representing industrial cybersecurity internal audit
-  controls for space and critical infrastructure suppliers, grounded in ISO/IEC 27001:2022,
+  controls for space and critical infrastructure suppliers, based on ISO/IEC 27001:2022,
   NIST CSF 2.0, NIST SSDF, CSA CCM, OWASP, Secure Control Framework (SCF), ISO 31000,
   and ISACA/IIA auditing guidelines.
 controls:

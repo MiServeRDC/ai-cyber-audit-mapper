@@ -91,7 +91,7 @@ mappings:
     target_control_id: AIMS-SUP-02
     relation: extends
     coverage_weight: 0.60
-    rationale: Software BOMs track code packages, whereas AI systems additionally require traceability of model weights, hyperparameters, and training datasets.
+    rationale: Software BOMs track code packages, whereas AI systems also require traceability of model weights, hyperparameters, and training datasets.
     integration_guidance: Upgrade SBOM requirements under ICAB-ENG-02 to an AI-BOM covering model artifacts, datasets, and SHA-256 digests.
 
   - mapping_id: CW-ICAB-AIMS-12
@@ -164,7 +164,7 @@ mappings:
     target_control_id: NIST-GOV-6.1
     relation: extends
     coverage_weight: 0.65
-    rationale: Supplier contracts and right-to-audit clauses provide legal leverage, needing specific clauses for training data rights and model provenance.
+    rationale: Supplier contracts and right-to-audit clauses provide a legal basis, needing specific clauses for training data rights and model provenance.
     integration_guidance: Update standard supplier security addenda with AI transparency, AI-BOM delivery, and model audit rights.
 
   - mapping_id: CW-ICAB-NIST-05

@@ -150,7 +150,6 @@ def render_app() -> None:
     """Render the complete Streamlit dashboard."""
     st.set_page_config(
         page_title="AI & Cyber Internal Audit Mapper",
-        page_icon="🛡️",
         layout="wide",
     )
 
@@ -278,7 +277,7 @@ def render_app() -> None:
         st.dataframe(filtered_cw, use_container_width=True, hide_index=True)
 
     with tab2:
-        st.subheader(f"{report.metadata.supplier_name} — {report.metadata.system_name}")
+        st.subheader(f"{report.metadata.supplier_name} | {report.metadata.system_name}")
         st.caption(f"Audit ID: `{report.metadata.audit_id}` | Scope: {report.metadata.scope}")
 
         m1, m2, m3, m4 = st.columns(4)

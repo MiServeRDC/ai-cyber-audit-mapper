@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cyber &amp; AI Internal Audit Report — {{ report.metadata.audit_id }}</title>
+  <title>Cyber &amp; AI Internal Audit Report ({{ report.metadata.audit_id }})</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -225,7 +225,7 @@
       {% for fnd in report.findings %}
       <div class="finding-card">
         <h3>
-          {{ fnd.finding_id }} — {{ fnd.title }}
+          {{ fnd.finding_id }}: {{ fnd.title }}
           <span class="badge badge-{{ fnd.severity.value }}">{{ fnd.severity.value }}</span>
         </h3>
         <p>
@@ -271,30 +271,30 @@
     </table>
 
     <h2>7. Prioritized Remediation Roadmap</h2>
-    <h3>Immediate (0–30 Days)</h3>
+    <h3>Immediate (0-30 Days)</h3>
     <ul>
       {% for fnd in roadmap.days_30 %}
-      <li><strong>{{ fnd.finding_id }}</strong> ({{ fnd.severity.value | upper }}) — {{ fnd.title }} <em>[{{ fnd.owner_role }}]</em></li>
+      <li><strong>{{ fnd.finding_id }}</strong> ({{ fnd.severity.value | upper }}): {{ fnd.title }} <em>[{{ fnd.owner_role }}]</em></li>
       {% else %}
-      <li><em>No items scheduled in the 0–30 day window.</em></li>
+      <li><em>No items scheduled in the 0-30 day window.</em></li>
       {% endfor %}
     </ul>
 
-    <h3>Short-Term (31–60 Days)</h3>
+    <h3>Short-Term (31-60 Days)</h3>
     <ul>
       {% for fnd in roadmap.days_60 %}
-      <li><strong>{{ fnd.finding_id }}</strong> ({{ fnd.severity.value | upper }}) — {{ fnd.title }} <em>[{{ fnd.owner_role }}]</em></li>
+      <li><strong>{{ fnd.finding_id }}</strong> ({{ fnd.severity.value | upper }}): {{ fnd.title }} <em>[{{ fnd.owner_role }}]</em></li>
       {% else %}
-      <li><em>No items scheduled in the 31–60 day window.</em></li>
+      <li><em>No items scheduled in the 31-60 day window.</em></li>
       {% endfor %}
     </ul>
 
-    <h3>Medium-Term (61–90 Days)</h3>
+    <h3>Medium-Term (61-90 Days)</h3>
     <ul>
       {% for fnd in roadmap.days_90 %}
-      <li><strong>{{ fnd.finding_id }}</strong> ({{ fnd.severity.value | upper }}) — {{ fnd.title }} <em>[{{ fnd.owner_role }}]</em></li>
+      <li><strong>{{ fnd.finding_id }}</strong> ({{ fnd.severity.value | upper }}): {{ fnd.title }} <em>[{{ fnd.owner_role }}]</em></li>
       {% else %}
-      <li><em>No items scheduled in the 61–90 day window.</em></li>
+      <li><em>No items scheduled in the 61-90 day window.</em></li>
       {% endfor %}
     </ul>
   </div>
